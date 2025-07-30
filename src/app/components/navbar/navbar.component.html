@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <div class="frosted-navbar">
+    <ul class="nav-links">
+      <li (click)="navigateTo('/home')">
+        <a>
+          <i class="fa-solid fa-earth-americas nav-icon"></i>
+          <span class="nav-text">Home</span>
+          <span class="deep-cover">to Real World</span>
+        </a>
+      </li>
+      <li>
+        <a (click)="goToLibrary()">
+          <img src="assets/icons/city-hall.png" alt="Library Icon" class="nav-icon" />
+          <span class="nav-text">{{ currentThemeLibrary }}</span>
+          <span class="deep-cover">of {{ currentLibraryTitle }}</span>
+        </a>
+      </li>
+
+      <li (click)="goToUpload()">
+        <a>
+          <i class="fa-solid fa-share-nodes nav-icon"></i>
+          <span class="nav-text">Share</span>
+          <span class="deep-cover">your Experience</span>
+        </a>
+      </li>
+      <li (click)="navigateTo('/send')">
+        <a>
+          <img src="assets/icons/dream-icon.png" alt="Dream Icon" class="nav-icon" />
+          <span class="nav-text">Send</span>
+          <span class="deep-cover">to anyone</span>
+        </a>
+      </li>
+      <li class="theme-switcher">
+        <div class="theme-toggle-group">
+          <button *ngFor="let t of themes" class="theme-toggle-btn" [ngClass]="{selected: selectedTheme === t.value}"
+            (click)="selectTheme(t.value)" [title]="t.label" type="button">
+            <span class="theme-emoji">{{ t.emoji }}</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>

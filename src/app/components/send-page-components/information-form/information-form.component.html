@@ -1,0 +1,26 @@
+<div class="glass-form-container">
+
+  <form [formGroup]="infoForm" (ngSubmit)="onContinue()">
+    <div class="form-group">
+      <input id="fullname" formControlName="fullname" type="text" placeholder="Reciever Name" />
+    </div>
+    <div class="form-group">
+      <input id="recieverDesc" formControlName="recieverDesc" type="text" placeholder="Reciever Description" />
+    </div>
+    <div class="form-group">
+      <input id="time" formControlName="time" type="time" placeholder="Time of Delivery" />
+    </div>
+
+    <div class="form-group">
+      <input id="address" formControlName="address" placeholder="Reciever Situation" type="text" />
+    </div>
+
+    <div class="form-group">
+      <textarea id="placeDesc" formControlName="placeDesc" placeholder="Location Description" rows="2"></textarea>
+    </div>
+    <div class="form-group checks">
+      <app-button text="Next" className="btn btn-success" [disabled]="infoForm.invalid"
+        (clicked)="onContinue()"></app-button>
+    </div>
+  </form>
+</div>

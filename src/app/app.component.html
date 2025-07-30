@@ -1,0 +1,4 @@
+<div [ngClass]="backgroundClass">
+  <app-navbar [theme]="theme" (themeChange)="onThemeChange($event)"></app-navbar>
+  <router-outlet></router-outlet>
+</div>

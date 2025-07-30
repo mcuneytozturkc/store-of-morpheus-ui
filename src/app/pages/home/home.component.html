@@ -1,0 +1,30 @@
+<div class="home-section">
+    <div class="home-part welcome" [class.visible]="currentIndex === 0">
+        <h1>Welcome <br> to</h1>
+    </div>
+    <div class="home-part left-align" [class.visible]="currentIndex === 1">
+        <h1>Buy an Experience</h1>
+    </div>
+    <div class="home-part right-align" [class.visible]="currentIndex === 2">
+        <h1>Share yours</h1>
+    </div>
+    <div class="home-part left-align" [class.visible]="currentIndex === 3">
+        <h1>Send it to anyone</h1>
+    </div>
+    <div class="home-part" [class.visible]="currentIndex === 4">
+        <h1>Let them have it!!</h1>
+    </div>
+</div>
+<div class="home-buttons">
+    <div class="button-group">
+        <app-button [text]="howItWorksButton" className="btn btn-white btn-lg" (clicked)="onHow()"
+            style="width: 250px; height: 75px;">
+        </app-button>
+
+        <app-button [text]="goToLibraryButton" className="btn btn-white btn-lg" (clicked)="onLibrary()"
+            style="width: 250px; height: 75px;">
+        </app-button>
+    </div>
+
+    <app-social-media class="social-media-below"></app-social-media>
+</div>

@@ -1,0 +1,16 @@
+<article class="card">
+  <div class="card-content">
+    <h3 class="card-title">{{ storyName }}</h3>
+    <h4 class="card-subtitle" *ngIf="storyCategory">{{ storyCategory }}</h4>
+  </div>
+  <div class="card-image" *ngIf="imageUrl">
+    <img [src]="imageUrl" [alt]="storyName" />
+  </div>
+  <div class="card-description">
+    <p class="card-description" *ngIf="description">{{ description }}</p>
+  </div>
+  <div class="card-footer">
+    <span class="card-price" *ngIf="price">{{ price }} $</span>
+    <app-button [text]="buttonLabel" className="btn btn-blue" (clicked)="onButtonClick()"></app-button>
+  </div>
+</article>

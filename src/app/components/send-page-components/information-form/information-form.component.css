@@ -1,0 +1,163 @@
+.dream-form-container h2 {
+  text-align: center;
+  margin-bottom: 18px;
+  color: #34495e;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 2px;
+}
+
+input[type="text"],
+input[type="time"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  background: rgba(255, 255, 255, 0.50);
+  border-radius: 7px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border .2s;
+  outline: none;
+  margin-top: 2px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #5cacee;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+textarea {
+  resize: none;
+  min-height: 60px;
+  max-height: 180px;
+}
+
+/* Checkbox ve label hizalama */
+.form-group.checks {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.form-group.checks input[type="checkbox"] {
+  accent-color: #4fc08d;
+  margin-right: 7px;
+}
+
+.form-group.checks label a {
+  color: #2980b9;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.98em;
+}
+
+/* Gönder butonu (istersen upload’daki gibi gradientli bırakabilirsin) */
+button[type="submit"] {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 1.07em;
+  background: linear-gradient(90deg, #4fc08d 30%, #5cacee 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 10px rgba(44, 62, 80, 0.05);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(90deg, #38a677 30%, #3498db 100%);
+  box-shadow: 0 4px 16px rgba(44, 62, 80, 0.13);
+}
+
+/* Hata mesajı */
+.error {
+  color: #e74c3c;
+  font-size: 0.95em;
+  margin-top: 2px;
+}
+
+/* Modal stilleri */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 12;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(52, 73, 94, 0.16);
+}
+
+.modal.active {
+  display: block;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  margin: 110px auto;
+  padding: 24px 22px 16px;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 340px;
+  box-shadow: 0 10px 32px rgba(44, 62, 80, 0.14);
+  text-align: center;
+  position: relative;
+  border: 1px solid #e6e6e6;
+}
+
+.close {
+  position: absolute;
+  right: 13px;
+  top: 8px;
+  color: #888;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.close:hover {
+  color: #e74c3c;
+}
+
+.modal-content button {
+  margin-top: 20px;
+  background: linear-gradient(90deg, #4fc08d 30%, #5cacee 100%);
+  border: none;
+  color: #fff;
+  border-radius: 7px;
+  font-size: 1em;
+  padding: 9px 28px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.modal-content button:hover {
+  background: linear-gradient(90deg, #38a677 30%, #3498db 100%);
+}
+
+/* Mobilde kutucuklar */
+@media (max-width: 600px) {
+  .modal-content {
+    max-width: 96vw;
+  }
+}

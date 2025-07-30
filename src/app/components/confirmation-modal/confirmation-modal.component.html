@@ -1,0 +1,7 @@
+<div class="modal" [class.active]="active">
+  <div class="modal-content">
+    <span class="close" (click)="onClose()">&times;</span>
+    <div [innerHTML]="text"></div>
+    <app-button text="Confirm" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+  </div>
+</div>

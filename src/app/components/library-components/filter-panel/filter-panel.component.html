@@ -1,0 +1,26 @@
+<div class="filter-container">
+  <h3 class="filter-title">Filter</h3>
+
+  <div class="filter-group" *ngIf="typeOptions.length">
+    <label for="type">Tür:</label>
+    <select id="type" [(ngModel)]="selectedType" (change)="onFilterChange()">
+      <option value="">All</option>
+      <option *ngFor="let opt of typeOptions" [value]="opt">{{ typeLabels[opt] }}</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="minPrice">Min Price:</label>
+    <input id="minPrice" type="number" [(ngModel)]="minPrice" (input)="onFilterChange()" />
+  </div>
+
+  <div class="filter-group">
+    <label for="maxPrice">Max Price:</label>
+    <input id="maxPrice" type="number" [(ngModel)]="maxPrice" (input)="onFilterChange()" />
+  </div>
+
+  <div class="filter-group">
+    <label for="characterCount">Min Charecter Count:</label>
+    <input id="characterCount" type="number" [(ngModel)]="characterCount" (input)="onFilterChange()" />
+  </div>
+</div>

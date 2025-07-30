@@ -1,0 +1,72 @@
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 6px rgba(44, 62, 80, 0.05);
+  position: relative;
+  transition: box-shadow 0.2s, background 0.15s;
+}
+
+.info-list li:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.13);
+}
+
+.label {
+  font-weight: 600;
+  color: #3c4257;
+  min-width: 120px;
+  flex-shrink: 0;
+  letter-spacing: 0.01em;
+}
+
+.value {
+  color: #222;
+  flex-grow: 1;
+  font-size: 1.03em;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 3px 7px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.18s;
+  margin-left: 6px;
+  font-size: 1.14em;
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn:hover {
+  background: rgba(100, 200, 255, 0.11);
+}
+
+.edit-input {
+  flex-grow: 1;
+  border: 1.5px solid #dde5ec;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 1em;
+  background: rgba(255, 255, 255, 0.75);
+  margin-right: 6px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.edit-input:focus {
+  border-color: #57a2ff;
+}

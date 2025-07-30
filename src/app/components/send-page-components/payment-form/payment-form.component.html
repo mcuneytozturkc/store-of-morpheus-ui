@@ -1,0 +1,76 @@
+<div class="glass-form-container">
+  <div class="payment-tabs">
+    <button type="button" [class.active]="activeTab === 'credit'" (click)="setTab('credit')">
+      Credit Card
+    </button>
+    <button type="button" [class.active]="activeTab === 'iban'" (click)="setTab('iban')">
+      IBAN - Money Order
+    </button>
+  </div>
+
+  <div *ngIf="activeTab === 'credit'" class="info-list tab-panel">
+    <div class="info-row">
+      <span class="label">Card Number: </span>
+      <input class="input" type="text" maxlength="19" autocomplete="cc-number" [(ngModel)]="ccno"
+        placeholder="0000 0000 0000 0000" />
+    </div>
+    <div class="info-row double">
+      <div class="sub-field">
+        <span class="label">Expiration Date: </span>
+        <input class="input" type="text" maxlength="5" [(ngModel)]="exp" placeholder="AA/YY" />
+      </div>
+      <div class="sub-field" style="min-width: 150px;">
+        <span class="label">Security Code:</span>
+        <input class="input" type="text" maxlength="4" [(ngModel)]="cvc" placeholder="CVC" />
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="label">Card Owner Name: </span>
+      <input class="input" type="text" autocomplete="cc-name" [(ngModel)]="name" placeholder="Ad Soyad" />
+    </div>
+  </div>
+
+
+
+  <div *ngIf="activeTab === 'iban'" class="iban-view tab-panel"
+    style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div class="iban-account" style="margin-top: 10px;">
+      <span class="iban-account-label">Acount Label: </span>
+      <span class="iban-account-name">{{ accountName }}</span>
+    </div>
+
+    <div class="iban-row">
+      <span class="iban-label">IBAN: </span>
+      <span class="iban-value">{{ iban }}</span>
+      <button class="copy-btn" (click)="copyIban()" title="Kopyala">
+        <span [class.visible]="copied" class="copied-text">Copied!</span>
+        <i class="fa fa-copy big-copy-icon"></i>
+      </button>
+    </div>
+
+
+
+    <div class="iban-qr" style="margin-top: 10px;">
+      <img [src]="qrCodeUrl" alt="IBAN QR Kodu" />
+    </div>
+  </div>
+
+
+  <div class="info-list">
+    <div class="info-row checks">
+      <input id="kvkk" type="checkbox" [checked]="kvkkChecked"
+        (change)="checkedChange.emit({type: 'kvkk', value: getChecked($event)})" />
+      <label for="kvkk">
+        <a href="#" (click)="openModalClick('kvkk', $event)">I have read and accept the KVKK Approval.</a>
+      </label>
+    </div>
+    <div class="info-row checks">
+      <input id="effect" type="checkbox" [checked]="effectChecked"
+        (change)="checkedChange.emit({type: 'effect', value: getChecked($event)})" />
+      <label for="effect">
+        <a href="#" (click)="openModalClick('effect', $event)">It may be ineffective, I accept that.</a>
+      </label>
+    </div>
+  </div>
+
+</div>

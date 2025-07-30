@@ -1,0 +1,21 @@
+<div *ngIf="step === 1" class="glass-form-container">
+  <app-information-form (next)="onInformationNext($event)"></app-information-form>
+</div>
+
+<div *ngIf="step === 2" class="confirmation-step">
+  <div class="confirmation-row">
+    <div class="glass-form-container">
+      <app-information-modal [info]="information"></app-information-modal>
+    </div>
+    <div class="glass-form-container" style="max-width: 500px;">
+      <app-payment-form (confirm)="onConfirm()" (openModal)="openModalHandler($event)" [kvkkChecked]="kvkkChecked"
+        [effectChecked]="effectChecked" (checkedChange)="onCheckboxChange($event)"></app-payment-form>
+    </div>
+  </div>
+  <div class="confirmation-action">
+    <app-button text="Confirm and Send" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+  </div>
+</div>
+
+<app-confirmation-modal [active]="modalActive" [text]="modalText" (close)="closeModal()"
+  (confirm)="onModalConfirm()"></app-confirmation-modal>

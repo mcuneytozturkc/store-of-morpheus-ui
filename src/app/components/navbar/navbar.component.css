@@ -1,0 +1,312 @@
+.frosted-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 85px;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(141, 123, 123, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 0 20px;
+}
+
+/* ------ NAV LİST ------ */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 100px;
+  margin: 0 0 25px 0;
+  padding: 0;
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+}
+
+.nav-links li {
+  position: relative;
+  cursor: pointer;
+}
+
+/* --- Nav Link --- */
+.nav-links li a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background-color: #333;
+  transition: width 0.3s, background-color 0.3s;
+  display: block;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* --- Icon Boyutu --- */
+.nav-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .nav-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+/* --- Nav Text Animasyonu --- */
+.nav-text,
+.deep-cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(30px + 8px);
+  text-align: center;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+@media (max-width: 768px) {
+
+  .nav-text,
+  .deep-cover {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .nav-text,
+  .deep-cover {
+    font-size: 0.75rem;
+  }
+}
+
+.nav-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.deep-cover {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.nav-links li:hover .nav-text {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.nav-links li:hover .deep-cover {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- Dropdown --- */
+.nav-item-with-dropdown .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.80);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 120px;
+  list-style: none;
+  margin-top: 3px;
+  z-index: 100;
+}
+
+@media (max-width: 480px) {
+  .nav-item-with-dropdown .dropdown {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+.nav-item-with-dropdown:hover .dropdown {
+  display: block;
+}
+
+.dropdown li {
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dropdown li:hover {
+  background-color: #f0f0f0;
+}
+
+/* ---------------------- TEMA RENKLERİ ---------------------- */
+/* ---- DREAM ---- */
+.app-background-dream .frosted-navbar {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
+  border-bottom: 1px solid rgba(100, 180, 250, 0.13);
+  color: #23395d;
+}
+
+.app-background-dream .nav-links li a,
+.app-background-dream .nav-links li a::after {
+  color: #23395d;
+}
+
+.app-background-dream .nav-links li a:hover::after {
+  background-color: #23395d;
+}
+
+/* ---- NIGHTMARE ---- */
+.app-background-nightmare .frosted-navbar {
+  background: rgba(34, 31, 48, 0.77);
+  box-shadow: 0 4px 24px rgba(64, 24, 50, 0.18);
+  border-bottom: 1px solid rgba(210, 45, 75, 0.13);
+  color: #e74c3c;
+}
+
+.app-background-nightmare .nav-links li a,
+.app-background-nightmare .nav-links li a::after {
+  color: #e74c3c;
+}
+
+.app-background-nightmare .nav-links li a:hover::after {
+  background-color: #e74c3c;
+}
+
+.app-background-nightmare .dropdown {
+  background: rgba(34, 31, 48, 0.90);
+  color: #fff;
+  border-color: #af2929;
+}
+
+.app-background-nightmare .dropdown li:hover {
+  background-color: #401838;
+  color: #fff;
+}
+
+/* ---- MEMORY ---- */
+.app-background-memory .frosted-navbar {
+  background: rgba(253, 240, 183, 0.85);
+  box-shadow: 0 4px 24px rgba(210, 162, 50, 0.11);
+  border-bottom: 1px solid rgba(253, 210, 112, 0.12);
+  color: #ad7200;
+}
+
+.app-background-memory .nav-links li a,
+.app-background-memory .nav-links li a::after {
+  color: #ad7200;
+}
+
+.app-background-memory .nav-links li a:hover::after {
+  background-color: #ad7200;
+}
+
+.app-background-memory .dropdown {
+  background: rgba(253, 232, 112, 0.93);
+  color: #5e4404;
+  border-color: #f7b731;
+}
+
+.app-background-memory .dropdown li:hover {
+  background-color: #ffe9b0;
+  color: #5e4404;
+}
+
+/* -------- THEME TOGGLE -------- */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  margin-left: 24px;
+}
+
+.theme-toggle-group {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 5px 14px;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.05);
+}
+
+.theme-toggle-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.48rem;
+  cursor: pointer;
+  transition: transform 0.16s, background 0.2s;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn.selected {
+  background: grey;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.10);
+  transform: scale(1.12);
+}
+
+.theme-toggle-btn:not(.selected):hover {
+  background: rgba(120, 120, 120, 0.12);
+  transform: scale(1.07);
+}
+
+.theme-emoji {
+  pointer-events: none;
+}

@@ -1,0 +1,8 @@
+export enum NightmareType {
+  INCUBUS = 'INCUBUS',
+  DEATH = 'DEATH',
+  CHEATING = 'CHEATING',
+  TORTURE = 'TORTURE',
+  TICKLING = 'TICKLING',
+  REVERSE_SPICY = 'REVERSE_SPICY'
+}
