@@ -34,7 +34,7 @@ npm install
 ``` typescript
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8080/api' // Spring Boot backend adresi
+  apiUrl: 'https://store-of-morpheus-ui-backend.onrender.com' // Spring Boot backend adresi
 };
 ```
 
