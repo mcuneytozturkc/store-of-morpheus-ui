@@ -29,15 +29,18 @@ npm install
 
 ### 3. Ortam Dosyasını Ayarlayın / Set Environment Variables
 
-src/environments/environment.ts dosyasında backend API URL’sini belirtin.
+* src/environments/environment.ts dosyasında backend API URL’sini belirtin.
 
 export const environment = {
+
   production: false,
+
   apiUrl: 'http://localhost:8080/api' // Spring Boot backend adresi
+
 };
 
 ### 4. Projeyi Başlatın / Start the Project
 
 ng serve
 
-Uygulama için http://localhost:4200 adresini ziyaret edin.
+* Uygulama için http://localhost:4200 adresini ziyaret edin.
