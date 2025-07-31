@@ -19,7 +19,7 @@
 
 ### 1. Depoyu Klonlayın / Clone the Repository
 
-git clone https://github.com/mcuneytozturkc/Store-of-morpheus-ui.git
+git clone https://github.com/mcuneytozturkc/store-of-morpheus-ui.git
 
 cd Store-of-morpheus-ui
 
@@ -42,4 +42,4 @@ export const environment = {
 
 ng serve
 
-* Uygulama için http://localhost:4200 adresini ziyaret edin.
+`Uygulama için http://localhost:4200 adresini ziyaret edin.`
