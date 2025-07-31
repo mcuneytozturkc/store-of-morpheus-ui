@@ -42,4 +42,4 @@ export const environment = {
 
 ng serve
 
-`Uygulama için http://localhost:4200 adresini ziyaret edin.`
+`Uygulama için` http://localhost:4200  `adresini ziyaret edin.`
