@@ -1,16 +1,27 @@
-<article class="card">
-  <div class="card-content">
-    <h3 class="card-title">{{ storyName }}</h3>
-    <h4 class="card-subtitle" *ngIf="storyCategory">{{ storyCategory }}</h4>
+<div class="card shadow-sm border rounded-3"
+  style="width: 20rem; backdrop-filter: blur(10px); background: rgba(255,255,255,0.15); transition: transform 0.2s ease;"
+  (mouseenter)="hover = true" (mouseleave)="hover = false" [style.transform]="hover ? 'translateY(-4px)' : 'none'">
+
+  <div *ngIf="imageUrl" class="border-bottom text-center p-2">
+    <img [src]="imageUrl" [alt]="storyName" class="img-fluid" style="height: 300px; width: 215px; object-fit: cover;" />
   </div>
-  <div class="card-image" *ngIf="imageUrl">
-    <img [src]="imageUrl" [alt]="storyName" />
+
+  <div class="card-body">
+    <h5 class="card-title fw-semibold">{{ storyName }}</h5>
+    <h6 *ngIf="storyCategory" class="card-subtitle mb-2 text-muted">{{ storyCategory }}</h6>
+
+    <p class="card-text description" [class.collapsed]="!descriptionExpanded">
+      {{ description }}
+    </p>
+
+    <a *ngIf="description && description.length > 100" (click)="toggleDescription()" role="button"
+      class="text-primary text-decoration-underline" style="cursor: pointer;">
+      {{ descriptionExpanded ? 'Küçült' : 'Devamını oku' }}
+    </a>
   </div>
-  <div class="card-description">
-    <p class="card-description" *ngIf="description">{{ description }}</p>
+
+  <div class="card-footer d-flex justify-content-between align-items-center py-3 px-4 border-top">
+    <span *ngIf="price" class="fw-bold text-dark">{{ price }} $</span>
+    <app-button [text]="buttonLabel" class="btn btn-primary" (clicked)="onButtonClick()"></app-button>
   </div>
-  <div class="card-footer">
-    <span class="card-price" *ngIf="price">{{ price }} $</span>
-    <app-button [text]="buttonLabel" className="btn btn-blue" (clicked)="onButtonClick()"></app-button>
-  </div>
-</article>
+</div>

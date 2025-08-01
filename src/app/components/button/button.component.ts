@@ -9,23 +9,28 @@ import { Component, ContentChild, ContentChildren, ElementRef, EventEmitter, Inp
   styleUrl: './button.component.css'
 })
 export class ButtonComponent {
-  @Input() text: string = '';
-  @Input() className: string = '';
-  @Input() disabled: boolean = false;
+  @Input() text: string = 'Tıkla';
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
+  @Input() disabled: boolean = false;
+  @Input() className: string = 'btn btn-primary'; // varsayılan Bootstrap sınıfı
   @Output() clicked = new EventEmitter<Event>();
 
   hasProjectedContent = false;
 
-  @ContentChild('projectedContent') projectedContent!: ElementRef;
+  @ContentChild('projectedContent', { read: ElementRef }) projectedContent?: ElementRef;
 
-  ngAfterContentInit() {
-    this.hasProjectedContent = !!this.projectedContent;
+  get finalClassName(): string {
+    // Bootstrap buton sınıflarına zaten sahipse doğrudan kullan, yoksa btn ekle
+    return this.className.includes('btn') ? this.className : `btn ${this.className}`;
   }
 
-  handleClick(event: Event) {
+  handleClick(event: Event): void {
     if (!this.disabled) {
       this.clicked.emit(event);
     }
+  }
+
+  ngAfterContentInit(): void {
+    this.hasProjectedContent = !!this.projectedContent;
   }
 }

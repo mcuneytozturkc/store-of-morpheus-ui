@@ -1,7 +1,18 @@
-<div class="modal" [class.active]="active">
-  <div class="modal-content">
-    <span class="close" (click)="onClose()">&times;</span>
-    <div [innerHTML]="text"></div>
-    <app-button text="Confirm" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+<div class="modal fade show d-block custom-blur" tabindex="-1" role="dialog" *ngIf="active">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content p-4 rounded-4 shadow custom-modal-content">
+
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"
+        (click)="onClose()"></button>
+
+      <div class="modal-body">
+        <div [innerHTML]="text"></div>
+      </div>
+
+      <div class="modal-footer justify-content-end">
+        <app-button text="Confirm" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+      </div>
+
+    </div>
   </div>
 </div>

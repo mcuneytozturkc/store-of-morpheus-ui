@@ -1,4 +1,4 @@
-<button [type]="type" [disabled]="disabled" [ngClass]="className" (click)="handleClick($event)">
+<button [type]="type" [disabled]="disabled" [ngClass]="finalClassName" (click)="handleClick($event)">
   <ng-content></ng-content>
   <span *ngIf="!hasProjectedContent">{{ text }}</span>
 </button>

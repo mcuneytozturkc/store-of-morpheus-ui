@@ -1,24 +1,25 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-confirmation-modal',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [ButtonComponent, CommonModule],
   templateUrl: './confirmation-modal.component.html',
   styleUrls: ['./confirmation-modal.component.css']
 })
 export class ConfirmationModalComponent {
-  @Input() active: boolean = false;
   @Input() text: string = '';
-  @Output() close = new EventEmitter<void>();
-  @Output() confirm = new EventEmitter<void>();
-
-  onClose() {
-    this.close.emit();
-  }
+  @Input() active: boolean = false;
+  @Output() confirmed = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
 
   onConfirm() {
-    this.confirm.emit();
+    this.confirmed.emit();
+  }
+
+  onClose() {
+    this.closed.emit();
   }
 }

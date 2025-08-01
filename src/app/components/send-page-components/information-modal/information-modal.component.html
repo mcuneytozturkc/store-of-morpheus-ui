@@ -1,32 +1,24 @@
-<div class="glass-form-container">
-  <div class="glass-form-container">
-    <ul class="info-list">
-      <li *ngFor="let field of fields">
-        <ng-container *ngIf="editingField !== field.key; else editMode">
-          <span class="label">{{ field.label }}</span>
-          <span class="value">{{ info[field.key] }}</span>
-          <button class="icon-btn" (click)="startEdit(field.key)">
-            <svg width="20" height="20" fill="none" stroke="#888" stroke-width="2">
-              <path
-                d="M13.25 4.75l2 2M6 15.25h9M8.5 12.75l7-7a1 1 0 011.414 0l1.336 1.336a1 1 0 010 1.414l-7 7a1 1 0 01-.707.293H6.5v-2.121a1 1 0 01.293-.707z" />
-            </svg>
-          </button>
-        </ng-container>
-        <ng-template #editMode>
-          <input class="edit-input" [(ngModel)]="editValue" (keydown.enter)="saveEdit(field.key)"
-            (keydown.escape)="cancelEdit()" />
-          <button class="icon-btn" (click)="saveEdit(field.key)">
-            ✔
-          </button>
-          <button class="icon-btn" (click)="cancelEdit()">
-            ✖
-          </button>
-        </ng-template>
-      </li>
-    </ul>
-  </div>
-
-  <app-edit-field-modal *ngIf="modalOpen" [field]="currentField" [value]="info[currentField]"
-    (save)="onFieldSave($event)">
-  </app-edit-field-modal>
-</div>
+<ul class="list-group info-list">
+  <li *ngFor="let field of fields" class="list-group-item d-flex align-items-center gap-2 py-3 px-3 border-0">
+    <ng-container *ngIf="editingField !== field.key; else editMode">
+      <span class="fw-semibold text-secondary label" style="min-width:120px">{{ field.label }}</span>
+      <span class="flex-grow-1 value">{{ info[field.key] }}</span>
+      <button class="btn btn-sm btn-outline-secondary icon-btn ms-1" (click)="startEdit(field.key)" title="Düzenle">
+        <i class="bi bi-pencil"></i>
+      </button>
+    </ng-container>
+    <ng-template #editMode>
+      <input class="form-control form-control-sm edit-input flex-grow-1" [(ngModel)]="editValue"
+        (keydown.enter)="saveEdit(field.key)" (keydown.escape)="cancelEdit()" style="max-width:240px" />
+      <button class="btn btn-sm btn-success icon-btn ms-1" (click)="saveEdit(field.key)" title="Kaydet">
+        <i class="bi bi-check-lg"></i>
+      </button>
+      <button class="btn btn-sm btn-danger icon-btn ms-1" (click)="cancelEdit()" title="İptal">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </ng-template>
+  </li>
+</ul>
+<app-edit-field-modal *ngIf="modalOpen" [field]="currentField" [value]="info[currentField]"
+  (save)="onFieldSave($event)">
+</app-edit-field-modal>

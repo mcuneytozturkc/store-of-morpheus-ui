@@ -1,26 +1,33 @@
-<div class="filter-container">
-  <h3 class="filter-title">Filter</h3>
+<div class="p-3 bg-white bg-opacity-25 rounded shadow-sm" style="backdrop-filter: blur(10px); min-width: 220px;">
+  <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark">Filter</h5>
 
-  <div class="filter-group" *ngIf="typeOptions.length">
-    <label for="type">Tür:</label>
-    <select id="type" [(ngModel)]="selectedType" (change)="onFilterChange()">
+  <!-- Tür -->
+  <div class="mb-3" *ngIf="typeOptions.length">
+    <label for="type" class="form-label fw-medium">Genre:</label>
+    <select id="type" class="form-select form-select-sm" [(ngModel)]="selectedType" (change)="onFilterChange()">
       <option value="">All</option>
       <option *ngFor="let opt of typeOptions" [value]="opt">{{ typeLabels[opt] }}</option>
     </select>
   </div>
 
-  <div class="filter-group">
-    <label for="minPrice">Min Price:</label>
-    <input id="minPrice" type="number" [(ngModel)]="minPrice" (input)="onFilterChange()" />
+  <!-- Min Price -->
+  <div class="mb-3">
+    <label for="minPrice" class="form-label fw-medium">Min Price:</label>
+    <input id="minPrice" type="number" class="form-control form-control-sm" [(ngModel)]="minPrice"
+      (input)="onFilterChange()" />
   </div>
 
-  <div class="filter-group">
-    <label for="maxPrice">Max Price:</label>
-    <input id="maxPrice" type="number" [(ngModel)]="maxPrice" (input)="onFilterChange()" />
+  <!-- Max Price -->
+  <div class="mb-3">
+    <label for="maxPrice" class="form-label fw-medium">Max Price:</label>
+    <input id="maxPrice" type="number" class="form-control form-control-sm" [(ngModel)]="maxPrice"
+      (input)="onFilterChange()" />
   </div>
 
-  <div class="filter-group">
-    <label for="characterCount">Min Charecter Count:</label>
-    <input id="characterCount" type="number" [(ngModel)]="characterCount" (input)="onFilterChange()" />
+  <!-- Character Count -->
+  <div class="mb-1">
+    <label for="characterCount" class="form-label fw-medium">Min Character Count:</label>
+    <input id="characterCount" type="number" class="form-control form-control-sm" [(ngModel)]="characterCount"
+      (input)="onFilterChange()" />
   </div>
 </div>

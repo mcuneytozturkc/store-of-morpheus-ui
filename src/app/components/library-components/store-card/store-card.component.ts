@@ -13,10 +13,16 @@ import { TaleType } from '../../../model/tale-model/tale-type.enum';
   styleUrl: './store-card.component.css'
 })
 export class StoreCardComponent {
+  hover: boolean = false;
+  descriptionExpanded: boolean = false;
+
+  toggleDescription(): void {
+    this.descriptionExpanded = !this.descriptionExpanded;
+  }
 
   @Input() data: any;
   @Input() storyType: string = '';
-  @Input() buttonLabel: string = 'Buy';
+  @Input() buttonLabel: string = 'Satın al';
 
   @Output() buttonClick = new EventEmitter<void>();
 

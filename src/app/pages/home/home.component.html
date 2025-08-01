@@ -1,30 +1,27 @@
-<div class="home-section">
-    <div class="home-part welcome" [class.visible]="currentIndex === 0">
-        <h1>Welcome <br> to</h1>
-    </div>
-    <div class="home-part left-align" [class.visible]="currentIndex === 1">
-        <h1>Buy an Experience</h1>
-    </div>
-    <div class="home-part right-align" [class.visible]="currentIndex === 2">
-        <h1>Share yours</h1>
-    </div>
-    <div class="home-part left-align" [class.visible]="currentIndex === 3">
-        <h1>Send it to anyone</h1>
-    </div>
-    <div class="home-part" [class.visible]="currentIndex === 4">
-        <h1>Let them have it!!</h1>
-    </div>
+<!-- home.component.html -->
+<div class="home-section position-relative vh-100 d-flex flex-column justify-content-center align-items-stretch">
+  <!-- Slide'lar -->
+  <div *ngFor="let part of homeParts; let i = index" class="home-part position-absolute w-100" [ngClass]="{
+      'visible': currentIndex === i,
+      'left-align': part.align === 'left',
+      'right-align': part.align === 'right',
+      'welcome': i === 0
+    }" [innerHTML]="part.text">
+  </div>
 </div>
-<div class="home-buttons">
-    <div class="button-group">
-        <app-button [text]="howItWorksButton" className="btn btn-white btn-lg" (clicked)="onHow()"
-            style="width: 250px; height: 75px;">
-        </app-button>
+<div class="home-buttons position-fixed start-50 translate-middle-x">
+  <div class="button-group d-flex flex-wrap justify-content-center gap-3">
+    <app-button [text]="howItWorksButton" [className]="'btn btn-light btn-lg rounded-pill shadow px-5 py-3'"
+      (clicked)="onHow()">
+    </app-button>
+    <app-button [text]="goToLibraryButton" [className]="'btn btn-outline-light btn-lg rounded-pill shadow px-5 py-3'"
+      (clicked)="onLibrary()">
+    </app-button>
+  </div>
 
-        <app-button [text]="goToLibraryButton" className="btn btn-white btn-lg" (clicked)="onLibrary()"
-            style="width: 250px; height: 75px;">
-        </app-button>
-    </div>
 
+
+  <div class="mt-3 d-flex justify-content-center">
     <app-social-media class="social-media-below"></app-social-media>
+  </div>
 </div>

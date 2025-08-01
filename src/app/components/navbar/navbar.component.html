@@ -1,36 +1,35 @@
-<nav class="navbar">
-  <div class="frosted-navbar">
-    <ul class="nav-links">
-      <li (click)="navigateTo('/home')">
-        <a>
+<nav class="navbar navbar-expand-lg frosted-navbar sticky-top py-0 pb-4">
+  <div class="container-fluid justify-content-center">
+    <ul class="nav nav-pills nav-links align-items-center">
+      <li class="nav-item" (click)="navigateTo('/home')">
+        <a class="nav-link">
           <i class="fa-solid fa-earth-americas nav-icon"></i>
           <span class="nav-text">Home</span>
           <span class="deep-cover">to Real World</span>
         </a>
       </li>
-      <li>
-        <a (click)="goToLibrary()">
+      <li class="nav-item">
+        <a class="nav-link" (click)="goToLibrary()">
           <img src="assets/icons/city-hall.png" alt="Library Icon" class="nav-icon" />
           <span class="nav-text">{{ currentThemeLibrary }}</span>
           <span class="deep-cover">of {{ currentLibraryTitle }}</span>
         </a>
       </li>
-
-      <li (click)="goToUpload()">
-        <a>
+      <li class="nav-item" (click)="goToUpload()">
+        <a class="nav-link">
           <i class="fa-solid fa-share-nodes nav-icon"></i>
           <span class="nav-text">Share</span>
           <span class="deep-cover">your Experience</span>
         </a>
       </li>
-      <li (click)="navigateTo('/send')">
-        <a>
+      <li class="nav-item" (click)="navigateTo('/send')">
+        <a class="nav-link">
           <img src="assets/icons/dream-icon.png" alt="Dream Icon" class="nav-icon" />
           <span class="nav-text">Send</span>
           <span class="deep-cover">to anyone</span>
         </a>
       </li>
-      <li class="theme-switcher">
+      <li class="nav-item theme-switcher ms-2 pt-2">
         <div class="theme-toggle-group">
           <button *ngFor="let t of themes" class="theme-toggle-btn" [ngClass]="{selected: selectedTheme === t.value}"
             (click)="selectTheme(t.value)" [title]="t.label" type="button">

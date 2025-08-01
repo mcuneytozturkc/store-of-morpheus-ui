@@ -1,5 +1,5 @@
 // environment.ts
 export const environment = {
   production: false,
-  baseUrl: 'http://localhost:8080/api/v1'
+  baseUrl: 'https://store-of-morpheus-ui-backend.onrender.com/api/v1'
 };

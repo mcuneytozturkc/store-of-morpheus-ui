@@ -1,4 +1,4 @@
-.app-background {
+body.app-background {
   background-image: url('/assets/dream-bg.png');
   --primary: #4fc08d;
   background-size: cover;
@@ -6,9 +6,10 @@
   background-repeat: no-repeat;
   min-height: 100vh;
   width: 100%;
+  background-attachment: fixed;
 }
 
-.app-background-nightmare {
+body.app-background-nightmare {
   background-image: url('/assets/nightmare-bg.png');
   --primary: #e74c3c;
   background-size: cover;
@@ -16,9 +17,10 @@
   background-repeat: no-repeat;
   min-height: 100vh;
   width: 100%;
+  background-attachment: fixed;
 }
 
-.app-background-memory {
+body.app-background-memory {
   background-image: url('/assets/memory-bg.png');
   --primary: #f7b731;
   background-size: cover;
@@ -26,6 +28,7 @@
   background-repeat: no-repeat;
   min-height: 100vh;
   width: 100%;
+  background-attachment: fixed;
 }
 
 * {
@@ -34,13 +37,6 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  overflow: hidden;
-}
 
 .glass-form-container {
   background: rgba(255, 255, 255, 0.15);

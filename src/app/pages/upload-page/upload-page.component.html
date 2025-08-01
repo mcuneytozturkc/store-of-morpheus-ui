@@ -1,54 +1,60 @@
-<form class="glass-form-container upload-form-container" [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
-  <div *ngIf="uploadForm.controls['storyType']?.value === 'dream'">
-    <select id="dreamType" formControlName="dreamType">
+<form class="glass-form-container upload-form-container p-3" [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+  <!-- Story Type'lara göre dinamik select -->
+  <div *ngIf="uploadForm.controls['storyType']?.value === 'dream'" class="mb-3">
+    <select id="dreamType" class="form-select" formControlName="dreamType">
       <option value="" disabled selected>What kind of a Dream?</option>
       <option *ngFor="let opt of typeOptions" [value]="opt">{{ typeLabels[opt] }}</option>
     </select>
   </div>
-
-  <div *ngIf="uploadForm.get('storyType')?.value === 'nightmare'">
-    <select id="nightmareType" formControlName="nightmareType">
+  <div *ngIf="uploadForm.get('storyType')?.value === 'nightmare'" class="mb-3">
+    <select id="nightmareType" class="form-select" formControlName="nightmareType">
       <option value="" disabled selected>What kind of a Nightmare?</option>
       <option *ngFor="let opt of typeOptions" [value]="opt">{{ typeLabels[opt] }}</option>
     </select>
   </div>
-
-  <div *ngIf="uploadForm.get('storyType')?.value === 'tale'">
-    <select id="taleType" formControlName="taleType">
+  <div *ngIf="uploadForm.get('storyType')?.value === 'tale'" class="mb-3">
+    <select id="taleType" class="form-select" formControlName="taleType">
       <option value="" disabled selected>What kind of a Tale?</option>
       <option *ngFor="let opt of typeOptions" [value]="opt">{{ typeLabels[opt] }}</option>
     </select>
   </div>
 
-  <div>
-    <input *ngIf="uploadForm.get('storyType')?.value" id="storyName" type="text" formControlName="storyName"
+  <!-- Story Name -->
+  <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
+    <input id="storyName" type="text" class="form-control" formControlName="storyName"
       [placeholder]="storyNamePlaceholder" required>
   </div>
-  <div *ngIf="uploadForm.get('storyType')?.value">
 
-    <div class="character-group">
-      <app-button text="Add Participants" className="btn" (clicked)="addCharacter()"></app-button>
-
+  <!-- Participants/Characters -->
+  <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
+    <div class="d-flex justify-content-center mb-2">
+      <app-button text="Add Participants" className="btn btn-outline-primary btn-sm px-5 py-3 fw-bold"
+        (clicked)="addCharacter()">
+      </app-button>
     </div>
-
-    <div formArrayName="characters" class="character-form">
-      <div *ngFor="let char of characters.controls; let i = index" [formGroupName]="i" class="character-items">
-        <input type="text" formControlName="characterName" placeholder="Character Name" />
-        <input type="text" formControlName="characterRole" placeholder="Character Role" />
-        <app-button text="X" className="btn btn-danger" (clicked)="removeCharacter(i)"></app-button>
+    <div formArrayName="characters" class="d-flex flex-column gap-2">
+      <div *ngFor="let char of characters.controls; let i = index" [formGroupName]="i"
+        class="d-flex gap-2 align-items-center">
+        <input type="text" class="form-control" formControlName="characterName" placeholder="Character Name" />
+        <input type="text" class="form-control" formControlName="characterRole" placeholder="Character Role" />
+        <app-button text="X" className="btn btn-danger btn-sm" (clicked)="removeCharacter(i)"></app-button>
       </div>
     </div>
   </div>
 
-  <div *ngIf="uploadForm.get('storyType')?.value" class="description-area">
-    <textarea id="description" formControlName="description" [placeholder]="descriptionPlaceholder">></textarea>
+  <!-- Description -->
+  <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
+    <textarea id="description" class="form-control" formControlName="description" [placeholder]="descriptionPlaceholder"
+      rows="6"></textarea>
   </div>
 
-  <div>
-    <input *ngIf="uploadForm.get('storyType')?.value" id="price" type="number" formControlName="price"
+  <!-- Price -->
+  <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
+    <input id="price" type="number" class="form-control" formControlName="price"
       placeholder="Should be charged for ($) ?" required>
   </div>
 
-  <app-button text="Save" className="btn btn-success" [disabled]="uploadForm.invalid"
+  <!-- Save Button -->
+  <app-button text="Save" className="btn btn-success w-100" [disabled]="uploadForm.invalid"
     (clicked)="onSubmit()"></app-button>
 </form>

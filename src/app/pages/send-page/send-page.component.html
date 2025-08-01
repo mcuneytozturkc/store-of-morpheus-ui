@@ -1,21 +1,28 @@
-<div *ngIf="step === 1" class="glass-form-container">
+<div *ngIf="step === 1" class="glass-form-container mx-auto my-4 p-4">
   <app-information-form (next)="onInformationNext($event)"></app-information-form>
 </div>
 
-<div *ngIf="step === 2" class="confirmation-step">
-  <div class="confirmation-row">
-    <div class="glass-form-container">
-      <app-information-modal [info]="information"></app-information-modal>
+<div *ngIf="step === 2" class="container confirmation-step py-4">
+  <div class="row gy-4 gx-lg-5 justify-content-center align-items-start">
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="glass-form-container flex-grow-1">
+        <app-information-modal [info]="information"></app-information-modal>
+      </div>
     </div>
-    <div class="glass-form-container" style="max-width: 500px;">
-      <app-payment-form (confirm)="onConfirm()" (openModal)="openModalHandler($event)" [kvkkChecked]="kvkkChecked"
-        [effectChecked]="effectChecked" (checkedChange)="onCheckboxChange($event)"></app-payment-form>
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="glass-form-container flex-grow-1">
+        <app-payment-form (confirm)="onConfirm()" (openModal)="openModalHandler($event)" [kvkkChecked]="kvkkChecked"
+          [effectChecked]="effectChecked" (checkedChange)="onCheckboxChange($event)">
+        </app-payment-form>
+      </div>
     </div>
   </div>
-  <div class="confirmation-action">
-    <app-button text="Confirm and Send" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+  <div class="row mt-4 mb-2">
+    <div class="col text-center">
+      <app-button text="Confirm and Send" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+    </div>
   </div>
 </div>
 
-<app-confirmation-modal [active]="modalActive" [text]="modalText" (close)="closeModal()"
-  (confirm)="onModalConfirm()"></app-confirmation-modal>
+<app-confirmation-modal [active]="modalActive" [text]="modalText" (close)="closeModal()" (confirm)="onModalConfirm()">
+</app-confirmation-modal>

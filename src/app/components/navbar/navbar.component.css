@@ -1,25 +1,19 @@
 .frosted-navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 85px;
   background: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 20px rgba(141, 123, 123, 0.1);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   font-family: 'Segoe UI', sans-serif;
+  z-index: 1000;
   padding: 0 20px;
+  height: 85px;
 }
 
-/* ------ NAV LİST ------ */
 .nav-links {
-  list-style: none;
   display: flex;
-  gap: 100px;
-  margin: 0 0 25px 0;
+  gap: 4vw;
+  list-style: none;
+  margin: 0;
   padding: 0;
 }
 
@@ -39,18 +33,16 @@
   .nav-links {
     flex-direction: column;
     gap: 15px;
-    margin-bottom: 10px;
     align-items: center;
   }
 }
 
-.nav-links li {
+.nav-item {
   position: relative;
   cursor: pointer;
 }
 
-/* --- Nav Link --- */
-.nav-links li a {
+.nav-link {
   color: #333;
   text-decoration: none;
   font-weight: 500;
@@ -60,9 +52,11 @@
   padding: 0.5rem 1rem;
   position: relative;
   transition: all 0.3s;
+  background: none;
+  border: none;
 }
 
-.nav-links li a::after {
+.nav-link::after {
   content: "";
   position: absolute;
   width: 0;
@@ -74,11 +68,11 @@
   display: block;
 }
 
-.nav-links li a:hover::after {
+.nav-item:hover .nav-link::after {
   width: 100%;
 }
 
-/* --- Icon Boyutu --- */
+/* Nav Icon */
 .nav-icon {
   width: 30px;
   height: 30px;
@@ -102,7 +96,7 @@
   }
 }
 
-/* --- Nav Text Animasyonu --- */
+/* Nav Text Animation */
 .nav-text,
 .deep-cover {
   position: absolute;
@@ -139,132 +133,17 @@
   transform: translateX(100%);
 }
 
-.nav-links li:hover .nav-text {
+.nav-item:hover .nav-text {
   opacity: 0;
   transform: translateX(-100%);
 }
 
-.nav-links li:hover .deep-cover {
+.nav-item:hover .deep-cover {
   opacity: 1;
   transform: translateX(0);
 }
 
-/* --- Dropdown --- */
-.nav-item-with-dropdown .dropdown {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.80);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(10px);
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 8px 0;
-  min-width: 120px;
-  list-style: none;
-  margin-top: 3px;
-  z-index: 100;
-}
-
-@media (max-width: 480px) {
-  .nav-item-with-dropdown .dropdown {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
-}
-
-.nav-item-with-dropdown:hover .dropdown {
-  display: block;
-}
-
-.dropdown li {
-  padding: 8px 16px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.dropdown li:hover {
-  background-color: #f0f0f0;
-}
-
-/* ---------------------- TEMA RENKLERİ ---------------------- */
-/* ---- DREAM ---- */
-.app-background-dream .frosted-navbar {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
-  border-bottom: 1px solid rgba(100, 180, 250, 0.13);
-  color: #23395d;
-}
-
-.app-background-dream .nav-links li a,
-.app-background-dream .nav-links li a::after {
-  color: #23395d;
-}
-
-.app-background-dream .nav-links li a:hover::after {
-  background-color: #23395d;
-}
-
-/* ---- NIGHTMARE ---- */
-.app-background-nightmare .frosted-navbar {
-  background: rgba(34, 31, 48, 0.77);
-  box-shadow: 0 4px 24px rgba(64, 24, 50, 0.18);
-  border-bottom: 1px solid rgba(210, 45, 75, 0.13);
-  color: #e74c3c;
-}
-
-.app-background-nightmare .nav-links li a,
-.app-background-nightmare .nav-links li a::after {
-  color: #e74c3c;
-}
-
-.app-background-nightmare .nav-links li a:hover::after {
-  background-color: #e74c3c;
-}
-
-.app-background-nightmare .dropdown {
-  background: rgba(34, 31, 48, 0.90);
-  color: #fff;
-  border-color: #af2929;
-}
-
-.app-background-nightmare .dropdown li:hover {
-  background-color: #401838;
-  color: #fff;
-}
-
-/* ---- MEMORY ---- */
-.app-background-memory .frosted-navbar {
-  background: rgba(253, 240, 183, 0.85);
-  box-shadow: 0 4px 24px rgba(210, 162, 50, 0.11);
-  border-bottom: 1px solid rgba(253, 210, 112, 0.12);
-  color: #ad7200;
-}
-
-.app-background-memory .nav-links li a,
-.app-background-memory .nav-links li a::after {
-  color: #ad7200;
-}
-
-.app-background-memory .nav-links li a:hover::after {
-  background-color: #ad7200;
-}
-
-.app-background-memory .dropdown {
-  background: rgba(253, 232, 112, 0.93);
-  color: #5e4404;
-  border-color: #f7b731;
-}
-
-.app-background-memory .dropdown li:hover {
-  background-color: #ffe9b0;
-  color: #5e4404;
-}
-
-/* -------- THEME TOGGLE -------- */
+/* Theme Switcher */
 .theme-switcher {
   display: flex;
   align-items: center;
@@ -310,3 +189,6 @@
 .theme-emoji {
   pointer-events: none;
 }
+
+/* --------- Tema Renkleri --------- */
+/* ... mevcut temalı class'larını bu css'in sonuna eklemeye devam edebilirsin ... */
