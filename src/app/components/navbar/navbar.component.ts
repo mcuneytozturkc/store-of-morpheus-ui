@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges } from
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,8 +14,9 @@ import { FormsModule } from '@angular/forms';
 export class NavbarComponent implements OnChanges {
   @Input() theme: 'dream' | 'nightmare' | 'memory' = 'dream';
   @Output() themeChange = new EventEmitter<'dream' | 'nightmare' | 'memory'>();
+  cartCount = 0;
+  isMenuOpen = false;
 
-  // Temalar ve ikonları
   themes: { value: 'dream' | 'nightmare' | 'memory', label: string, emoji: string }[] = [
     { value: 'dream', label: 'Rüya', emoji: '🌙' },
     { value: 'nightmare', label: 'Kabus', emoji: '👻' },
@@ -28,9 +30,16 @@ export class NavbarComponent implements OnChanges {
 
   navigateTo(path: string) {
     this.router.navigate([path]);
+    this.isMenuOpen = false;
   }
 
-  constructor(private router: Router) { }
+  ngOnInit() {
+    this.cartService.cartItems$.subscribe(items => {
+      this.cartCount = items.length;
+    });
+  }
+
+  constructor(private router: Router, private cartService: CartService) { }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['theme'] && this.theme) {
@@ -61,11 +70,31 @@ export class NavbarComponent implements OnChanges {
     this.themeChange.emit(theme);
   }
 
+  isThemeDropdownOpen = false;
+
+  get selectedThemeEmoji() {
+    return this.themes.find(t => t.value === this.selectedTheme)?.emoji || '🎨';
+  }
+  get selectedThemeLabel() {
+    return this.themes.find(t => t.value === this.selectedTheme)?.label || '';
+  }
+
   goToLibrary() {
     this.router.navigate(['/library', this.currentLibraryRoute]);
+    this.isMenuOpen = false;
   }
 
   goToUpload() {
     this.router.navigate(['/upload', this.currentLibraryRoute]);
+    this.isMenuOpen = false;
   }
+
+  closeOffcanvas() {
+    const offcanvas = document.getElementById('navbarOffcanvas');
+    if (offcanvas) {
+      // @ts-ignore
+      bootstrap.Offcanvas.getOrCreateInstance(offcanvas).hide();
+    }
+  }
+
 }

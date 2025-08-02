@@ -8,6 +8,7 @@ import { NightmareService } from '../../services/nightmare.service';
 import { TaleService } from '../../services/tale.service';
 import { StoryType } from '../../model/base/story-type.model';
 import { Dream } from '../../model/dream-model/dream.model';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   standalone: true,
@@ -34,7 +35,8 @@ export class LibraryOfMorpheusComponent implements OnInit {
     private route: ActivatedRoute,
     private dreamService: DreamService,
     private nightmareService: NightmareService,
-    private taleService: TaleService
+    private taleService: TaleService,
+    private cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -80,12 +82,23 @@ export class LibraryOfMorpheusComponent implements OnInit {
     }
   }
 
-  onAddToCart(item: Dream): void {
-    // TODO
+  onAddToCart(item: any): void {
+    this.cartService.addToCart({
+      id: item.id,
+      name: item.dreamName || item.nightmareName || item.taleName || '',
+      price: +item.price,
+      image: this.getProductImage(item)
+    });
   }
 
   onFiltered(filtered: any[]): void {
     this.filteredList = filtered;
     this.currentPage = 1;
+  }
+
+  getProductImage(item: any): string | undefined {
+    // Eğer image url mantığını burada belirlemek istiyorsan yaz,
+    // yoksa store-card zaten asset yolunu kendi buluyorsa boş bırakabilirsin.
+    return item.imageUrl; // veya undefined
   }
 }

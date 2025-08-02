@@ -5,3 +5,59 @@
   /* 3 satır göster */
   -webkit-box-orient: vertical;
 }
+
+.store-card {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Hover efekti (kaldırma animasyonu) */
+.store-card.lifted {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 8px 24px rgba(80, 80, 120, 0.12), 0 1.5px 6px rgba(100, 100, 120, 0.07);
+}
+
+/* Image responsive düzeltme */
+.store-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+/* Card body içeriği dar ekran için optimize */
+@media (max-width: 767.98px) {
+  .store-card {
+    min-width: 0;
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .store-card img {
+    width: 100% !important;
+    height: 200px !important;
+    min-width: 0;
+  }
+}
+
+/* Card-footer buton ve fiyat arası boşluk mobilde daha rahat */
+@media (max-width: 575.98px) {
+  .store-card .card-footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 1rem 0.8rem;
+  }
+}
+
+/* Uzun açıklamalar için overflow kontrolü (güvenliğe alın) */
+.description {
+  word-break: break-word;
+}

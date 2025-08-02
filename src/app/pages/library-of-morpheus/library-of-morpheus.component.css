@@ -1,0 +1,19 @@
+.filter-panel-wrapper {
+  min-width: 200px;
+  max-width: 320px;
+}
+
+@media (max-width: 991px) {
+  .filter-panel-wrapper {
+    position: static !important;
+    /* sticky-top mobilde kalkar */
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+.col-auto {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}

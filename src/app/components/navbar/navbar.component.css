@@ -1,3 +1,4 @@
+/* === FROSTED NAVBAR === */
 .frosted-navbar {
   background: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 20px rgba(141, 123, 123, 0.1);
@@ -7,16 +8,22 @@
   z-index: 1000;
   padding: 0 20px;
   height: 85px;
+  position: sticky;
+  top: 0;
 }
 
+/* === NAV LINKS (MASAÜSTÜ) === */
 .nav-links {
   display: flex;
   gap: 4vw;
   list-style: none;
   margin: 0;
   padding: 0;
+  transition: gap 0.3s;
+  align-items: center;
 }
 
+/* Gaps için breakpoint'ler */
 @media (max-width: 1024px) {
   .nav-links {
     gap: 60px;
@@ -31,12 +38,149 @@
 
 @media (max-width: 480px) {
   .nav-links {
-    flex-direction: column;
     gap: 15px;
+    flex-direction: column;
     align-items: center;
   }
 }
 
+/* === HAMBURGER BUTTON === */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1201;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.hamburger-btn:hover,
+.hamburger-btn:focus {
+  background: rgba(160, 160, 160, 0.08);
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin: 4px 0;
+  background: #333;
+  border-radius: 2px;
+  transition: all 0.33s cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+.hamburger-btn span.active:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn span.active:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn span.active:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 991px) {
+  .hamburger-btn {
+    display: flex;
+  }
+}
+
+/* === MOBILE NAV: YANDAN AÇILAN DAR MENÜ === */
+@media (max-width: 991px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 200px;
+    /* Küçük ve minimal */
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 65px 10px 24px 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-left: 1px solid rgba(255, 255, 255, 0.21);
+    box-shadow: -2px 0 20px 0 rgba(141, 123, 123, 0.11);
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.6, 0, 0.4, 1);
+    z-index: 1200;
+    opacity: 1;
+    border-top-left-radius: 26px;
+    border-bottom-left-radius: 26px;
+    overflow-y: auto;
+  }
+
+  .nav-links.mobile-open {
+    transform: translateX(0);
+    box-shadow: -2px 0 32px 0 rgba(60, 60, 60, 0.13);
+  }
+
+  .frosted-navbar {
+    height: 60px !important;
+    padding-right: 48px !important;
+  }
+
+  .nav-item {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-link {
+    width: 100%;
+    min-width: 80px;
+    flex-direction: column;
+    /* ikon üstte, yazı altta */
+    justify-content: center;
+    align-items: center;
+    padding: 0.7rem 0.3rem;
+    min-height: 58px;
+    gap: 5px;
+    font-size: 1.06rem;
+    border-radius: 12px;
+    background: none;
+    border: none;
+  }
+
+  .nav-icon {
+    margin-bottom: 0;
+    margin-top: 2px;
+    width: 25px;
+    height: 25px;
+    font-size: 25px;
+  }
+
+  .nav-text,
+  .deep-cover {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    font-size: 0.93rem;
+    margin: 0;
+    text-align: center;
+    line-height: 1.18;
+  }
+
+  .deep-cover {
+    display: none;
+  }
+}
+
+/* === NAV ITEM & LINK (MASAÜSTÜ) === */
 .nav-item {
   position: relative;
   cursor: pointer;
@@ -65,14 +209,12 @@
   bottom: -5px;
   background-color: #333;
   transition: width 0.3s, background-color 0.3s;
-  display: block;
 }
 
 .nav-item:hover .nav-link::after {
   width: 100%;
 }
 
-/* Nav Icon */
 .nav-icon {
   width: 30px;
   height: 30px;
@@ -96,7 +238,7 @@
   }
 }
 
-/* Nav Text Animation */
+/* === NAV TEXT & ALT METİN ANİMASYONU (MASAÜSTÜ) === */
 .nav-text,
 .deep-cover {
   position: absolute;
@@ -105,22 +247,6 @@
   top: calc(30px + 8px);
   text-align: center;
   transition: transform 0.3s, opacity 0.3s;
-}
-
-@media (max-width: 768px) {
-
-  .nav-text,
-  .deep-cover {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-
-  .nav-text,
-  .deep-cover {
-    font-size: 0.75rem;
-  }
 }
 
 .nav-text {
@@ -143,52 +269,195 @@
   transform: translateX(0);
 }
 
-/* Theme Switcher */
+@media (max-width: 991px) {
+
+  .nav-text,
+  .deep-cover {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    font-size: 0.93rem;
+    margin: 0;
+    text-align: center;
+    line-height: 1.18;
+  }
+
+  .deep-cover {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .nav-text,
+  .deep-cover {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .nav-text,
+  .deep-cover {
+    font-size: 0.75rem;
+  }
+}
+
+/* === THEME DROPDOWN === */
 .theme-switcher {
   display: flex;
   align-items: center;
-  margin-left: 24px;
+  margin-left: 18px;
 }
 
-.theme-toggle-group {
-  display: flex;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.09);
-  padding: 5px 14px;
-  border-radius: 18px;
-  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.05);
+.theme-dropdown {
+  position: relative;
+  display: inline-block;
 }
 
-.theme-toggle-btn {
-  border: none;
-  background: transparent;
-  font-size: 1.48rem;
-  cursor: pointer;
-  transition: transform 0.16s, background 0.2s;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  outline: none;
+.theme-dropdown-toggle {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.13);
+  border: none;
+  border-radius: 18px;
+  padding: 5px 12px;
+  font-size: 1.03rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+  outline: none;
+  color: #333;
 }
 
-.theme-toggle-btn.selected {
-  background: grey;
+.theme-dropdown-toggle:hover,
+.theme-dropdown-toggle:focus {
+  background: rgba(130, 130, 130, 0.17);
+}
+
+.dropdown-arrow {
+  font-size: 0.95em;
+  margin-left: 6px;
+  transition: transform 0.2s;
+}
+
+.dropdown-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.theme-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  min-width: 135px;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 2px 12px 0 rgba(80, 80, 90, 0.09);
+  padding: 6px 0;
+  z-index: 2002;
+  animation: dropdownIn 0.16s;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.theme-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+  color: #222;
+  border-radius: 10px;
+}
+
+.theme-dropdown-item.selected {
+  background: #666;
   color: #fff;
-  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.10);
-  transform: scale(1.12);
 }
 
-.theme-toggle-btn:not(.selected):hover {
-  background: rgba(120, 120, 120, 0.12);
-  transform: scale(1.07);
+.theme-dropdown-item:hover:not(.selected) {
+  background: rgba(60, 60, 60, 0.10);
+  color: #444;
 }
 
 .theme-emoji {
   pointer-events: none;
 }
 
-/* --------- Tema Renkleri --------- */
-/* ... mevcut temalı class'larını bu css'in sonuna eklemeye devam edebilirsin ... */
+@media (max-width: 991px) {
+  .theme-dropdown-menu {
+    position: static;
+    top: unset;
+    left: unset;
+    box-shadow: none;
+    border-radius: 10px;
+    margin-top: 7px;
+    background: #f9f9f9;
+    animation: none;
+  }
+
+  .theme-dropdown {
+    width: 100%;
+  }
+
+  .theme-dropdown-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .theme-dropdown-item {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* === BADGE (SEPET) === */
+.badge {
+  font-size: 0.81em;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 1.25em;
+  line-height: 1.1;
+}
+
+.position-absolute {
+  position: absolute !important;
+}
+
+.top-60 {
+  top: 60%;
+}
+
+.start-100 {
+  left: 100%;
+}
+
+.translate-middle {
+  transform: translate(-50%, -50%);
+}
+
+/* === ARKA PLAN OVERLAY (NAV-BACKDROP) === */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1099;
+  background: rgba(40, 40, 50, 0.22);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s;
+}

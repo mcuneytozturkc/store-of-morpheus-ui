@@ -8,7 +8,7 @@ import { environment } from '../../../environment/environment';
   providedIn: 'root'
 })
 export abstract class BaseRestService<T> {
-  protected baseUrl = `${environment.baseUrl}`;
+  protected baseUrl = `${environment.baseUrl}/api/v1`;
 
   constructor(protected http: HttpClient) { }
 

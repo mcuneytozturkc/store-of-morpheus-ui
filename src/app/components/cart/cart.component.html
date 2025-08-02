@@ -1,0 +1,23 @@
+<div class="container my-4">
+  <h2>Sepetim</h2>
+
+  <div *ngIf="cartItems.length === 0" class="alert alert-info mt-3">
+    Sepetiniz boş. <a routerLink="/shop">Alışverişe devam et</a>
+  </div>
+
+  <div *ngIf="cartItems.length > 0">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col" *ngFor="let item of cartItems">
+        <app-store-card [data]="item" [storyType]="getStoryType(item)" buttonLabel="Kaldır"
+          (buttonClick)="removeItem(item.id)">
+        </app-store-card>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 gap-3">
+      <button (click)="clearCart()" class="btn btn-outline-secondary">Sepeti Temizle</button>
+      <h4 class="m-0">Toplam: <span class="text-success">{{ total | currency:'TRY' }}</span></h4>
+      <button class="btn btn-primary" [disabled]="cartItems.length === 0">Ödemeye Geç</button>
+    </div>
+  </div>
+</div>
