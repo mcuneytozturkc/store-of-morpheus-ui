@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,12 +15,13 @@ export class NavbarComponent implements OnChanges {
   @Input() theme: 'dream' | 'nightmare' | 'memory' = 'dream';
   @Output() themeChange = new EventEmitter<'dream' | 'nightmare' | 'memory'>();
   cartCount = 0;
-  isMenuOpen = false;
+  isMenuOpen = false; dropdownOpen = false;
+
 
   themes: { value: 'dream' | 'nightmare' | 'memory', label: string, emoji: string }[] = [
-    { value: 'dream', label: 'Rüya', emoji: '🌙' },
-    { value: 'nightmare', label: 'Kabus', emoji: '👻' },
-    { value: 'memory', label: 'Anı', emoji: '📝' }
+    { value: 'dream', label: 'Dream', emoji: '🌙' },
+    { value: 'nightmare', label: 'Nightmare', emoji: '👻' },
+    { value: 'memory', label: 'Tale', emoji: '📝' }
   ];
 
   selectedTheme: 'dream' | 'nightmare' | 'memory' = 'dream';
@@ -64,6 +65,11 @@ export class NavbarComponent implements OnChanges {
     }
   }
 
+  ngDoCheck() {
+    document.body.style.overflow = this.isMenuOpen ? 'hidden' : '';
+  }
+
+
   selectTheme(theme: 'dream' | 'nightmare' | 'memory') {
     this.selectedTheme = theme;
     this.navigateTo('/home');
@@ -94,6 +100,19 @@ export class NavbarComponent implements OnChanges {
     if (offcanvas) {
       // @ts-ignore
       bootstrap.Offcanvas.getOrCreateInstance(offcanvas).hide();
+    }
+  }
+
+  toggleDropdown() {
+    this.dropdownOpen = !this.dropdownOpen;
+  }
+
+  // Dilersen, dışarı tıklandığında kapanmasını istersen Angular’da HostListener ile yapabilirsin.
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.dropdown')) {
+      this.dropdownOpen = false;
     }
   }
 
