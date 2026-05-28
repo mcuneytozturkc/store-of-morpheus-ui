@@ -58,6 +58,17 @@ body.app-background-nightmare .profile-img {
   filter: brightness(0) invert(1);
 }
 
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 * {
   margin: 0;
   padding: 0;
