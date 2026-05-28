@@ -1,4 +1,4 @@
-import { Component, Type } from '@angular/core';
+import { Component } from '@angular/core';
 import { DreamType } from '../../model/dream-model/dream-type.enum';
 import { NightmareType } from '../../model/nightmare-model/nightmare-type.enum';
 import { TaleType } from '../../model/tale-model/tale-type.enum';
@@ -13,6 +13,7 @@ import { NightmareService } from '../../services/nightmare.service';
 import { TaleService } from '../../services/tale.service';
 import { ButtonComponent } from '../../components/button/button.component';
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import { AuthorService } from '../../services/author.service';
 import { DreamTypeLabels } from '../../model/dream-model/dream-type-labels.model';
 import { NightmareTypeLabels } from '../../model/nightmare-model/nightmare-type-labels.model';
 import { TaleTypeLabels } from '../../model/tale-model/tale-type-labels.model';
@@ -30,7 +31,8 @@ export class UploadPageComponent {
   selectedStoryType: string = 'Hikayeni seç...';
   storyNamePlaceholder: string = '';
   descriptionPlaceholder: string = '';
-
+  submitError: string | null = null;
+  submitSuccess = false;
 
   storyType: string = '';
   storyTypes = Object.keys(StoryType).map(key => ({
@@ -39,14 +41,15 @@ export class UploadPageComponent {
   }));
 
   typeOptions: string[] = [];
-  typeLabels: any;
+  typeLabels: Record<string, string> = {};
 
   constructor(
     private fb: FormBuilder,
     private dreamService: DreamService,
     private nightmareService: NightmareService,
     private taleService: TaleService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private authorService: AuthorService
   ) {
     this.uploadForm = this.fb.group({
       storyType: ['', Validators.required],
@@ -56,27 +59,23 @@ export class UploadPageComponent {
       storyName: ['', Validators.required],
       description: [''],
       characters: this.fb.array([]),
-      price: ['']
+      price: [0, [Validators.required, Validators.min(0)]],
+      penName: ['']
     });
   }
 
-
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      const rawType = params.get('type')?.toLowerCase() || '';
+      const rawType = params.get('type')?.toLowerCase() ?? '';
 
       if (this.storyTypeOptions.includes(rawType)) {
         const cleanedType = rawType.endsWith('s') ? rawType.slice(0, -1) : rawType;
-
         this.storyType = cleanedType;
-
         this.uploadForm.controls['storyType'].setValue(cleanedType);
-
         this.onStoryTypeChange();
       }
     });
   }
-
 
   get characters() {
     return this.uploadForm.controls['characters'] as FormArray;
@@ -99,22 +98,21 @@ export class UploadPageComponent {
     const selectedType = StoryType[selectedTypeKey as keyof typeof StoryType];
 
     if (!StoryPlaceholders[selectedType]) {
-      console.warn(`"${selectedType}" için placeholder bulunamadı.`);
       return;
     }
 
-    this.selectedStoryType = this.storyTypes.find(type => type.value === selectedTypeKey.toLowerCase())?.label || 'Hikayeni seç...';
+    this.selectedStoryType = this.storyTypes.find(t => t.value === selectedTypeKey.toLowerCase())?.label ?? 'Hikayeni seç...';
 
     switch (this.selectedStoryType) {
-      case 'dream':
+      case 'Dream':
         this.typeOptions = Object.values(DreamType);
         this.typeLabels = DreamTypeLabels;
         break;
-      case 'nightmare':
+      case 'Nightmare':
         this.typeOptions = Object.values(NightmareType);
         this.typeLabels = NightmareTypeLabels;
         break;
-      case 'tale':
+      case 'Tale':
         this.typeOptions = Object.values(TaleType);
         this.typeLabels = TaleTypeLabels;
         break;
@@ -127,62 +125,68 @@ export class UploadPageComponent {
     this.descriptionPlaceholder = StoryPlaceholders[selectedType].description;
   }
 
-
-
-
   onSubmit() {
-    if (this.uploadForm.valid) {
-      const formData = this.uploadForm.value;
-      const numberOfInterestedPeople = this.characters.length;
+    this.submitError = null;
+    this.submitSuccess = false;
 
-      if (formData.characters.length < 2) {
-        alert('En az iki karakter gerekli.');
-        return;
-      }
+    if (this.uploadForm.invalid) return;
 
-      let formattedData;
+    if (this.characters.length < 2) {
+      this.submitError = 'At least 2 characters are required.';
+      return;
+    }
 
-      switch (this.selectedStoryType) {
-        case StoryType.DREAM:
-          formattedData = {
-            ...this.buildBaseStoryData(formData),
-            dreamType: formData.dreamType
-          } as Dream;
-          this.dreamService.save(formattedData);
-          break;
+    const formData = this.uploadForm.value;
+    const penName: string = (formData.penName ?? '').trim();
 
-        case StoryType.NIGHTMARE:
-          formattedData = {
-            ...this.buildBaseStoryData(formData),
-            nightmareType: formData.nightmareType
-          } as Nightmare;
-          this.nightmareService.save(formattedData);
-          break;
-
-        case StoryType.TALE:
-          formattedData = {
-            ...this.buildBaseStoryData(formData),
-            taleType: formData.taleType
-          } as Tale;
-          this.taleService.save(formattedData);
-          break;
-
-        default:
-          console.error('Bilinmeyen hikaye türü:', formData.storyType);
-          return;
-      }
+    if (penName) {
+      this.authorService.register({ penName }).subscribe({
+        next: res => this.saveStory(formData, res.data?.uuid, penName),
+        error: () => this.saveStory(formData, undefined, penName),
+      });
+    } else {
+      this.saveStory(formData, undefined, undefined);
     }
   }
 
-  private buildBaseStoryData(formData: any): any {
+  private buildBaseStoryData(formData: any, authorUuid?: string, authorPenName?: string) {
     return {
-      storyName: formData.storyName,
-      numberOfInterestedPeople: this.characters.length,
       characters: formData.characters,
       description: formData.description,
-      price: formData.price + ' $'
+      price: Number(formData.price),
+      ...(authorUuid    ? { authorUuid }    : {}),
+      ...(authorPenName ? { authorPenName } : {}),
     };
   }
 
+  private saveStory(formData: any, authorUuid?: string, authorPenName?: string): void {
+    const baseData = this.buildBaseStoryData(formData, authorUuid, authorPenName);
 
+    switch (this.selectedStoryType) {
+      case StoryType.DREAM:
+        this.dreamService.save({ ...baseData, dreamName: formData.storyName, dreamType: formData.dreamType } as unknown as Dream)
+          .subscribe({ next: () => this.onSaveSuccess(), error: () => this.onSaveError() });
+        break;
+      case StoryType.NIGHTMARE:
+        this.nightmareService.save({ ...baseData, nightmareName: formData.storyName, nightmareType: formData.nightmareType } as unknown as Nightmare)
+          .subscribe({ next: () => this.onSaveSuccess(), error: () => this.onSaveError() });
+        break;
+      case StoryType.TALE:
+        this.taleService.save({ ...baseData, taleName: formData.storyName, taleType: formData.taleType } as unknown as Tale)
+          .subscribe({ next: () => this.onSaveSuccess(), error: () => this.onSaveError() });
+        break;
+      default:
+        this.submitError = 'Unknown story type selected.';
+    }
+  }
+
+  private onSaveSuccess() {
+    this.submitSuccess = true;
+    this.uploadForm.reset();
+    this.characters.clear();
+  }
+
+  private onSaveError() {
+    this.submitError = 'Failed to save story. Please try again.';
+  }
 }

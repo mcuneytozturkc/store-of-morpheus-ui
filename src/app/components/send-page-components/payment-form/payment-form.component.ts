@@ -23,8 +23,14 @@ export class PaymentFormComponent {
 
   activeTab: 'credit' | 'iban' = 'credit';
 
+  @Output() confirm = new EventEmitter<string>();
+
   setTab(tab: 'credit' | 'iban') {
     this.activeTab = tab;
+  }
+
+  getPaymentMethod(): string {
+    return this.activeTab === 'credit' ? 'CREDIT_CARD' : 'IBAN';
   }
 
   @Output() openModal = new EventEmitter<{ type: 'kvkk' | 'effect' }>();

@@ -1,27 +1,61 @@
-<div class="card shadow-sm border rounded-3"
-  style="width: 20rem; backdrop-filter: blur(10px); background: rgba(255,255,255,0.15); transition: transform 0.2s ease;"
-  (mouseenter)="hover = true" (mouseleave)="hover = false" [style.transform]="hover ? 'translateY(-4px)' : 'none'">
+<div class="story-card"
+  (mouseenter)="hover = true"
+  (mouseleave)="hover = false"
+  [class.hovered]="hover">
 
-  <div *ngIf="imageUrl" class="border-bottom text-center p-2">
-    <img [src]="imageUrl" [alt]="storyName" class="img-fluid" style="height: 300px; width: 215px; object-fit: cover;" />
+  <!-- Görsel + badge'ler -->
+  <div class="card-image-wrap" *ngIf="imageUrl">
+    <a [routerLink]="['/library', storyType, uuid]" class="card-image-link">
+      <img [src]="imageUrl" [alt]="storyName" class="card-image" />
+    </a>
+
+    <!-- Yeni badge -->
+    <span *ngIf="isNew" class="badge-new">🆕 Yeni</span>
+
+    <!-- Favori butonu -->
+    <button class="btn-fav" (click)="toggleFavorite($event)"
+      [title]="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'">
+      {{ isFavorite ? '❤️' : '🤍' }}
+    </button>
   </div>
 
-  <div class="card-body">
-    <h5 class="card-title fw-semibold">{{ storyName }}</h5>
-    <h6 *ngIf="storyCategory" class="card-subtitle mb-2 text-muted">{{ storyCategory }}</h6>
+  <!-- Kart gövdesi -->
+  <div class="card-body-inner">
 
-    <p class="card-text description" [class.collapsed]="!descriptionExpanded">
-      {{ description }}
+    <!-- Kategori etiketi -->
+    <span *ngIf="categoryLabel" class="category-chip">{{ categoryLabel }}</span>
+
+    <!-- Başlık -->
+    <h5 class="story-title">
+      <a [routerLink]="['/library', storyType, uuid]" class="story-title-link">{{ storyName }}</a>
+    </h5>
+
+    <!-- Yazar bilgisi -->
+    <p *ngIf="authorPenName" class="story-author">
+      <a *ngIf="authorUuid" [routerLink]="['/author', authorUuid]" class="author-link">✍️ {{ authorPenName }}</a>
+      <span *ngIf="!authorUuid">✍️ {{ authorPenName }}</span>
     </p>
 
-    <a *ngIf="description && description.length > 100" (click)="toggleDescription()" role="button"
-      class="text-primary text-decoration-underline" style="cursor: pointer;">
-      {{ descriptionExpanded ? 'Küçült' : 'Devamını oku' }}
-    </a>
+    <!-- Açıklama -->
+    <p class="story-desc" [class.collapsed]="!descriptionExpanded">{{ description }}</p>
+    <button *ngIf="description && description.length > 100"
+      class="btn-expand"
+      (click)="toggleDescription()">
+      {{ descriptionExpanded ? '▲ Küçült' : '▼ Devamını oku' }}
+    </button>
   </div>
 
-  <div class="card-footer d-flex justify-content-between align-items-center py-3 px-4 border-top">
-    <span *ngIf="price" class="fw-bold text-dark">{{ price }} $</span>
-    <app-button [text]="buttonLabel" class="btn btn-primary" (clicked)="onButtonClick()"></app-button>
+  <!-- Rating özeti -->
+  <div class="card-rating" *ngIf="uuid">
+    <app-rating-summary [storyUuid]="uuid"></app-rating-summary>
+  </div>
+
+  <!-- Footer: fiyat + CTA -->
+  <div class="card-footer-inner">
+    <div class="price-block" *ngIf="price">
+      <span class="price-amount">{{ price }} $</span>
+      <span class="delivery-note">⚡ 48 saat teslimat</span>
+    </div>
+    <app-button [text]="buttonLabel" class="card-cta-btn" (clicked)="onButtonClick()"></app-button>
   </div>
 </div>

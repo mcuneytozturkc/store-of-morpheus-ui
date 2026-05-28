@@ -6,7 +6,6 @@
 @media (max-width: 991px) {
   .filter-panel-wrapper {
     position: static !important;
-    /* sticky-top mobilde kalkar */
     max-width: 100%;
     min-width: 0;
   }
@@ -16,4 +15,116 @@
   display: flex;
   justify-content: center;
   align-items: stretch;
+}
+
+/* ── Araç çubuğu ─────────────────────────────────────────── */
+.library-toolbar {
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 20px;
+}
+
+.result-count {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.sort-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.sort-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+}
+
+.sort-pill:hover {
+  border-color: var(--primary);
+  color: #fff;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.sort-pill.active {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* ── Boş durum ───────────────────────────────────────────── */
+.empty-state {
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ── Sayfa bilgisi ───────────────────────────────────────── */
+.page-info {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.78rem;
+}
+
+/* ── Sayfalama ───────────────────────────────────────────── */
+.pagination-nav {
+  margin-bottom: 24px;
+}
+
+.pagination .page-link {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 8px !important;
+  margin: 0 2px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.pagination .page-link:hover {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.pagination .page-item.active .page-link {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.pagination .page-item.disabled .page-link {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ── Son sayfa mesajı ────────────────────────────────────── */
+.end-message {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+  letter-spacing: 0.04em;
 }

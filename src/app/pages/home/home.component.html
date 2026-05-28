@@ -1,6 +1,6 @@
 <!-- home.component.html -->
 <div class="home-section position-relative vh-100 d-flex flex-column justify-content-center align-items-stretch">
-  <!-- Slide'lar -->
+  <!-- Şiirsel slider -->
   <div *ngFor="let part of homeParts; let i = index" class="home-part position-absolute w-100" [ngClass]="{
       'visible': currentIndex === i,
       'left-align': part.align === 'left',
@@ -8,20 +8,35 @@
       'welcome': i === 0
     }" [innerHTML]="part.text">
   </div>
-</div>
-<div class="home-buttons position-fixed start-50 translate-middle-x">
-  <div class="button-group d-flex flex-wrap justify-content-center gap-3">
-    <app-button [text]="howItWorksButton" [className]="'btn btn-light btn-lg rounded-pill shadow px-5 py-3'"
-      (clicked)="onHow()">
-    </app-button>
-    <app-button [text]="goToLibraryButton" [className]="'btn btn-outline-light btn-lg rounded-pill shadow px-5 py-3'"
-      (clicked)="onLibrary()">
-    </app-button>
+
+  <!-- Carousel ilerleme göstergesi -->
+  <div class="carousel-dots">
+    <span *ngFor="let part of homeParts; let i = index" class="dot" [class.active]="currentIndex === i"
+      (click)="goTo(i)">
+    </span>
   </div>
 
 
+  <!-- CTA butonları + sosyal medya -->
+  <div class="home-buttons position-fixed start-50 translate-middle-x">
+    <div class="home-buttons position-fixed start-50 translate-middle-x">
+      <div class="button-group d-flex flex-wrap justify-content-center gap-3">
+        <app-button [text]="howItWorksButton" [className]="'btn btn-light btn-lg rounded-pill shadow px-5 py-3'"
+          (clicked)="onHow()">
+        </app-button>
+        <app-button [text]="goToLibraryButton"
+          [className]="'btn btn-outline-light btn-lg rounded-pill shadow px-5 py-3'" (clicked)="onLibrary()">
+        </app-button>
+      </div>
 
-  <div class="mt-3 d-flex justify-content-center">
-    <app-social-media class="social-media-below"></app-social-media>
-  </div>
-</div>
+      <!-- Güven sinyalleri -->
+      <div class="trust-row d-flex justify-content-center gap-4 mt-3">
+        <span class="trust-item">✅ 3 Kategori</span>
+        <span class="trust-item">⚡ 48 Saat Teslimat</span>
+        <span class="trust-item">🔒 Güvenli Ödeme</span>
+      </div>
+
+      <div class="mt-2 d-flex justify-content-center">
+        <app-social-media class="social-media-below"></app-social-media>
+      </div>
+    </div>

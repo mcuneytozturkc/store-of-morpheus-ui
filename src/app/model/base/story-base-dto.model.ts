@@ -1,9 +1,12 @@
 import { CharacterModel } from "./character.model";
 
 export interface StoryBaseDto {
-  id: number;  // JSON'da var
+  id: number;
+  uuid: string;
   numberOfInterestedPeople: number;
   characters: CharacterModel[];
   description: string;
-  price: number;  // düzeltildi
+  price: number;
+  authorUuid?: string;
+  authorPenName?: string;
 }

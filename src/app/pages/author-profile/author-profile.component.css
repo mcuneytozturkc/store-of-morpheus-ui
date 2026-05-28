@@ -1,0 +1,116 @@
+/* ── Sayfa ────────────────────────────────────────────── */
+.author-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 60px;
+  color: #f0f0f8;
+}
+
+/* ── Spinner ──────────────────────────────────────────── */
+.author-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* ── 404 ──────────────────────────────────────────────── */
+.author-not-found {
+  text-align: center;
+  padding: 80px 24px;
+  color: rgba(255,255,255,0.6);
+}
+.nf-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.btn-back {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  background: rgba(139,92,246,0.2);
+  color: #c4b5fd;
+  text-decoration: none;
+  border: 1px solid rgba(139,92,246,0.35);
+  transition: background 0.2s;
+}
+.btn-back:hover { background: rgba(139,92,246,0.35); }
+
+/* ── Profil başlığı ───────────────────────────────────── */
+.author-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 32px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.author-avatar {
+  font-size: 5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.author-pen-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f0f0f8;
+  margin: 0;
+}
+
+.author-bio {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 580px;
+}
+
+.author-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(139,92,246,0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(139,92,246,0.3);
+}
+
+/* ── Section heading ──────────────────────────────────── */
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 20px;
+}
+
+/* ── Hikayeler ────────────────────────────────────────── */
+.author-stories-section {
+  margin-top: 8px;
+}
+
+.no-stories {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.35);
+  padding: 16px 0;
+}
+
+.stories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}

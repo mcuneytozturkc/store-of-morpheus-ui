@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -40,7 +41,11 @@ export class NavbarComponent implements OnChanges {
     });
   }
 
-  constructor(private router: Router, private cartService: CartService) { }
+  constructor(
+    private router: Router,
+    private cartService: CartService,
+    public authService: AuthService,
+  ) { }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['theme'] && this.theme) {
@@ -72,6 +77,7 @@ export class NavbarComponent implements OnChanges {
 
   selectTheme(theme: 'dream' | 'nightmare' | 'memory') {
     this.selectedTheme = theme;
+    this.dropdownOpen = false;
     this.navigateTo('/home');
     this.themeChange.emit(theme);
   }
@@ -93,6 +99,26 @@ export class NavbarComponent implements OnChanges {
   goToUpload() {
     this.router.navigate(['/upload', this.currentLibraryRoute]);
     this.isMenuOpen = false;
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/home']);
+  }
+
+  get profileDisplayName(): string {
+    const user = this.authService.getUser();
+    return (user as any)?.penName ?? (user as any)?.email?.split('@')[0] ?? '';
+  }
+
+  goToProfile(): void {
+    if (this.authService.isLoggedIn()) {
+      const user = this.authService.getUser();
+      const uuid = (user as any)?.uuid;
+      this.router.navigate(uuid ? ['/author', uuid] : ['/home']);
+    } else {
+      this.router.navigate(['/auth/login']);
+    }
   }
 
   closeOffcanvas() {

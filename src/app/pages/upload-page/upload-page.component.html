@@ -1,3 +1,5 @@
+<div *ngIf="submitError" class="alert alert-danger mb-3">{{ submitError }}</div>
+<div *ngIf="submitSuccess" class="alert alert-success mb-3">Story saved successfully!</div>
 <form class="glass-form-container upload-form-container p-3" [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
   <!-- Story Type'lara göre dinamik select -->
   <div *ngIf="uploadForm.controls['storyType']?.value === 'dream'" class="mb-3">
@@ -52,6 +54,12 @@
   <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
     <input id="price" type="number" class="form-control" formControlName="price"
       placeholder="Should be charged for ($) ?" required>
+  </div>
+
+  <!-- Kalem Adı -->
+  <div *ngIf="uploadForm.get('storyType')?.value" class="mb-3">
+    <input id="penName" type="text" class="form-control" formControlName="penName"
+      placeholder="Kalem adın (isteğe bağlı)" maxlength="50">
   </div>
 
   <!-- Save Button -->

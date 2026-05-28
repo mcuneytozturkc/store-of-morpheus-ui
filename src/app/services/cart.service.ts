@@ -3,6 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 
 export interface CartItem {
   id: number;
+  uuid: string;
   name: string;
   price: number;
   image?: string;

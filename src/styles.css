@@ -31,6 +31,33 @@ body.app-background-memory {
   background-attachment: fixed;
 }
 
+/* ── Navbar yazı rengi tema ──────────────────────────────── */
+body.app-background .nav-link,
+body.app-background-memory .nav-link {
+  color: #222 !important;
+}
+
+body.app-background .theme-dropdown-btn,
+body.app-background-memory .theme-dropdown-btn {
+  color: #333 !important;
+}
+
+/* ── Nav icon çizgi inceliği ─────────────────────────────── */
+body.app-background img.nav-icon,
+body.app-background-memory img.nav-icon {
+  opacity: 0.6;
+}
+
+/* ── Profil ikonu tema filtresi ──────────────────────────── */
+body.app-background .profile-img,
+body.app-background-memory .profile-img {
+  filter: brightness(0);
+}
+
+body.app-background-nightmare .profile-img {
+  filter: brightness(0) invert(1);
+}
+
 * {
   margin: 0;
   padding: 0;

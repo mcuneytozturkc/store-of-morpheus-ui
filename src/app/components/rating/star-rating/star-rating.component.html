@@ -1,0 +1,13 @@
+<span
+  class="star-row"
+  (mouseleave)="onLeave()">
+  <span
+    *ngFor="let star of stars"
+    [class]="getStarClass(star)"
+    (mouseenter)="onHover(star)"
+    (click)="onClick(star)"
+    [style.cursor]="readonly ? 'default' : 'pointer'">
+    <span class="star-bg">☆</span>
+    <span class="star-fg">★</span>
+  </span>
+</span>

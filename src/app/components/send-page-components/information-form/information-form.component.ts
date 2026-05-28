@@ -21,6 +21,7 @@ export class InformationFormComponent {
   constructor(private fb: FormBuilder) {
     this.infoForm = this.fb.group({
       fullname: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       recieverDesc: ['', Validators.required],
       time: ['', Validators.required],
       address: ['', Validators.required],
