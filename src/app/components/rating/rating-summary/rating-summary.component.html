@@ -1,0 +1,8 @@
+<div class="rating-summary" *ngIf="summary && summary.count > 0">
+  <app-star-rating [rating]="summary.average" [readonly]="true"></app-star-rating>
+  <span class="rating-text">{{ summary.average | number:'1.1-1' }} ({{ summary.count }} yorum)</span>
+</div>
+<div class="rating-summary no-ratings" *ngIf="!summary || summary.count === 0">
+  <app-star-rating [rating]="0" [readonly]="true"></app-star-rating>
+  <span class="rating-text">Henüz yorum yok</span>
+</div>

@@ -1,0 +1,261 @@
+/* ── Sayfa kapsayıcı ──────────────────────────────────── */
+.detail-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+  color: #f0f0f8;
+}
+
+/* ── Spinner ──────────────────────────────────────────── */
+.detail-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* ── 404 ──────────────────────────────────────────────── */
+.detail-not-found {
+  text-align: center;
+  padding: 80px 24px;
+  color: rgba(255,255,255,0.6);
+}
+.not-found-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.btn-back {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  background: rgba(139,92,246,0.2);
+  color: #c4b5fd;
+  text-decoration: none;
+  border: 1px solid rgba(139,92,246,0.35);
+  transition: background 0.2s;
+}
+.btn-back:hover { background: rgba(139,92,246,0.35); }
+
+/* ── Breadcrumb ───────────────────────────────────────── */
+.detail-breadcrumb {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.detail-breadcrumb a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+.detail-breadcrumb a:hover { color: #c4b5fd; }
+.detail-breadcrumb .sep { color: rgba(255,255,255,0.25); }
+
+/* ── İki kolon layout ─────────────────────────────────── */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 768px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Sol kolon: görsel ────────────────────────────────── */
+.detail-image-col {
+  position: sticky;
+  top: 80px;
+}
+.detail-image {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+}
+.detail-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+/* ── Sağ kolon: bilgiler ──────────────────────────────── */
+.detail-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-category-chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(139,92,246,0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(139,92,246,0.3);
+  width: fit-content;
+}
+
+.detail-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #f0f0f8;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.detail-description {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Karakterler ──────────────────────────────────────── */
+.section-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 12px;
+  letter-spacing: 0.3px;
+}
+
+.characters-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.character-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+
+.char-avatar {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.char-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.char-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f0f0f8;
+}
+
+.char-role {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ── Fiyat + Sepete Ekle ──────────────────────────────── */
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.detail-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detail-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #f0f0f8;
+}
+
+.detail-delivery {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.detail-rating-wrap {
+  padding: 4px 0;
+}
+
+/* ── Yorumlar ─────────────────────────────────────────── */
+.reviews-section {
+  margin-bottom: 48px;
+}
+
+.reviews-spinner {
+  padding: 16px 0;
+}
+
+.no-reviews {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.35);
+  padding: 16px 0;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-item {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.reviewer-nickname {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c4b5fd;
+}
+
+.review-comment {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Benzer hikayeler ─────────────────────────────────── */
+.similar-section {
+  margin-top: 8px;
+}
+
+.similar-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}

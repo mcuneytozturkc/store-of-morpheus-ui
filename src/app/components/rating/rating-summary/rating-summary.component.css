@@ -1,0 +1,14 @@
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rating-text {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.no-ratings .rating-text {
+  color: rgba(255, 255, 255, 0.35);
+}

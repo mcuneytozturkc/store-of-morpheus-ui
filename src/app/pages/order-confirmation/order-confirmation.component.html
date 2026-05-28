@@ -1,0 +1,44 @@
+<div class="confirmation-wrapper">
+  <div class="glass-form-container confirmation-card" *ngIf="order; else noOrder">
+    <div class="check-icon">✅</div>
+
+    <h2 class="confirmation-title">Siparişin Alındı!</h2>
+    <p class="confirmation-subtitle">Rüyan kısa süre içinde yolculuğuna başlayacak.</p>
+
+    <div class="order-details">
+      <div class="detail-row">
+        <span class="detail-label">Sipariş No</span>
+        <span class="detail-value order-id">#{{ shortOrderId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Alıcı</span>
+        <span class="detail-value">{{ order.recipientName }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Toplam Tutar</span>
+        <span class="detail-value price">{{ order.totalPrice }} ₺</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Durum</span>
+        <span class="detail-value status-badge">{{ order.status }}</span>
+      </div>
+      <div class="detail-row" *ngIf="estimatedDelivery">
+        <span class="detail-label">Tahmini Teslimat</span>
+        <span class="detail-value">{{ estimatedDelivery }}</span>
+      </div>
+    </div>
+
+    <app-button
+      text="Ana Sayfaya Dön"
+      className="btn btn-success w-100"
+      (clicked)="goHome()">
+    </app-button>
+  </div>
+
+  <ng-template #noOrder>
+    <div class="glass-form-container confirmation-card text-center">
+      <p class="text-white">Sipariş bilgisi bulunamadı.</p>
+      <app-button text="Ana Sayfaya Dön" className="btn btn-success mt-3" (clicked)="goHome()"></app-button>
+    </div>
+  </ng-template>
+</div>

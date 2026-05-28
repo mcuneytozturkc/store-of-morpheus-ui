@@ -1,0 +1,41 @@
+.star-row {
+  display: inline-flex;
+  gap: 2px;
+  line-height: 1;
+}
+
+.star {
+  position: relative;
+  display: inline-block;
+  font-size: 1rem;
+  width: 1em;
+}
+
+.star-bg {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.star-fg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f5c518;
+  overflow: hidden;
+  width: 0%;
+}
+
+.star.full .star-fg {
+  width: 100%;
+}
+
+.star.half .star-fg {
+  width: 50%;
+}
+
+.star.empty .star-fg {
+  width: 0%;
+}
+
+.star:hover .star-fg {
+  color: #ffd700;
+}

@@ -1,4 +1,5 @@
-<nav class="navbar navbar-expand-lg frosted-navbar sticky-top py-0 pb-4">
+<nav class="navbar navbar-expand-lg frosted-navbar sticky-top py-0 pb-4"
+  [ngClass]="'theme-' + theme">
   <div class="container-fluid justify-content-center">
     <ul class="nav nav-pills nav-links align-items-center">
       <li class="nav-item" (click)="navigateTo('/home')">
@@ -29,27 +30,36 @@
           <span class="deep-cover">to anyone</span>
         </a>
       </li>
-      <li class="nav-item theme-switcher ms-2 pt-2" style="position: relative; background: rgba(255, 255, 255, 0.15);">
-        <div class="dropdown">
-          <button class=" btn btn-light dropdown-toggle d-flex align-items-center" type="button"
-            (click)="toggleDropdown()" [attr.aria-expanded]="dropdownOpen"
-            style="background: rgba(255, 255, 255, 0.15);">
-            <span class="theme-emoji me-1">{{ selectedThemeEmoji }}</span>
-            <span>{{ selectedThemeLabel || 'Tema' }}</span>
-          </button>
-          <ul class="dropdown-menu show" *ngIf="dropdownOpen"
-            style="min-width: 100px; background: rgba(255, 255, 255, 0.15);">
-            <li *ngFor="let t of themes">
-              <button class="dropdown-item d-flex align-items-center" [class.active]="selectedTheme === t.value"
-                (click)="selectTheme(t.value)">
-                <span class="theme-emoji me-2">{{ t.emoji }}</span>
-                {{ t.label }}
-              </button>
-            </li>
-          </ul>
-        </div>
+      <!-- Profil ikonu -->
+      <li class="nav-item nav-profile-item" (click)="goToProfile()">
+        <a class="nav-link">
+          <img src="assets/icons/profile-icon-2.png" alt="Profile" class="nav-icon profile-img" />
+          <span class="profile-dot" *ngIf="authService.isLoggedIn()"></span>
+          <span class="nav-text">{{ authService.isLoggedIn() ? profileDisplayName : 'Giriş Yap' }}</span>
+          <span class="deep-cover">{{ authService.isLoggedIn() ? 'Profilim' : 'Üye Ol' }}</span>
+        </a>
       </li>
-
     </ul>
+
+    <!-- Tema seçici — navbar'ın sağ köşesi -->
+    <div class="theme-corner">
+      <div class="dropdown">
+        <button class="theme-dropdown-btn dropdown-toggle" type="button" (click)="toggleDropdown()"
+          [attr.aria-expanded]="dropdownOpen">
+          <span class="theme-emoji me-1">{{ selectedThemeEmoji }}</span>
+          <span>{{ selectedThemeLabel || 'Tema' }}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end show" *ngIf="dropdownOpen" style="min-width: 100px;">
+          <li *ngFor="let t of themes">
+            <button class="dropdown-item d-flex align-items-center" [class.active]="selectedTheme === t.value"
+              (click)="selectTheme(t.value)">
+              <span class="theme-emoji me-2">{{ t.emoji }}</span>
+              {{ t.label }}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </nav>

@@ -56,21 +56,6 @@
   border: none;
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 2px;
-  left: 0;
-  bottom: -5px;
-  background-color: #333;
-  transition: width 0.3s, background-color 0.3s;
-  display: block;
-}
-
-.nav-item:hover .nav-link::after {
-  width: 100%;
-}
 
 /* Nav Icon */
 .nav-icon {
@@ -143,11 +128,29 @@
   transform: translateX(0);
 }
 
-/* Theme Switcher */
-.theme-switcher {
+/* Theme Switcher — sağ köşe */
+.theme-corner {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.theme-dropdown-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  margin-left: 24px;
+  gap: 4px;
+  padding: 6px 4px;
+  transition: color 0.2s;
+}
+
+.theme-dropdown-btn:hover {
+  color: #fff;
 }
 
 .theme-toggle-group {
@@ -198,4 +201,46 @@
 .dropdown-item.selected {
   background: #e3e6eb;
   font-weight: 500;
+}
+
+/* ── Nightmare tema: yazılar ve ikonlar beyaz ──────────── */
+.theme-nightmare .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.theme-nightmare img.nav-icon {
+  filter: brightness(0) invert(1);
+}
+
+.theme-nightmare .theme-dropdown-btn {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Profil ikonu ──────────────────────────────────────── */
+.nav-profile-item {
+  margin-left: 8px;
+}
+
+.profile-img {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.nav-profile-item .nav-text,
+.nav-profile-item .deep-cover {
+  top: calc(52px + 6px);
+}
+
+.profile-dot {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid rgba(0, 0, 0, 0.5);
 }

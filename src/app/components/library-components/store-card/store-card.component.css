@@ -1,7 +1,199 @@
-.description.collapsed {
+/* ── Store Card ──────────────────────────────────────────── */
+.story-card {
+  width: 20rem;
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card.hovered {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.18);
+}
+
+/* ── Görsel alanı ────────────────────────────────────────── */
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+  text-align: center;
+  padding: 8px 8px 0;
+}
+
+.card-image-link {
+  display: block;
+  line-height: 0;
+}
+
+.card-image {
+  height: 300px;
+  width: 215px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: opacity 0.2s;
+}
+
+.card-image-link:hover .card-image {
+  opacity: 0.88;
+}
+
+.story-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-title-link:hover {
+  color: #c4b5fd;
+}
+
+/* ── Badge: Yeni ─────────────────────────────────────────── */
+.badge-new {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(139, 92, 246, 0.85);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Favori butonu ───────────────────────────────────────── */
+.btn-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  backdrop-filter: blur(6px);
+}
+
+.btn-fav:hover {
+  background: rgba(0, 0, 0, 0.65);
+  transform: scale(1.12);
+}
+
+/* ── Kart gövdesi ────────────────────────────────────────── */
+.card-body-inner {
+  padding: 14px 16px 8px;
+  flex: 1;
+}
+
+.category-chip {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  margin-bottom: 8px;
+}
+
+.story-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f0f0f8;
+  margin: 0 0 4px;
+  line-height: 1.35;
+}
+
+.story-author {
+  font-size: 0.73rem;
+  color: rgba(255,255,255,0.42);
+  margin: 0 0 6px;
+}
+
+.author-link {
+  color: rgba(196,181,253,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.author-link:hover {
+  color: #c4b5fd;
+}
+
+.story-desc {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.55;
+  margin: 0 0 4px;
+}
+
+.story-desc.collapsed {
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 3;
-  /* 3 satır göster */
   -webkit-box-orient: vertical;
+}
+
+.btn-expand {
+  background: none;
+  border: none;
+  color: #a78bfa;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 2px;
+}
+
+.btn-expand:hover {
+  color: #c4b5fd;
+}
+
+/* ── Rating özeti ────────────────────────────────────────── */
+.card-rating {
+  padding: 4px 16px 8px;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.card-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price-amount {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f0f0f8;
+}
+
+.delivery-note {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2px;
+}
+
+/* CTA butonu genişliği ayarlama */
+.card-cta-btn {
+  flex-shrink: 0;
 }

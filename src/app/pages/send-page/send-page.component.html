@@ -11,7 +11,7 @@
     </div>
     <div class="col-12 col-md-6 col-lg-5">
       <div class="glass-form-container flex-grow-1">
-        <app-payment-form (confirm)="onConfirm()" (openModal)="openModalHandler($event)" [kvkkChecked]="kvkkChecked"
+        <app-payment-form (openModal)="openModalHandler($event)" [kvkkChecked]="kvkkChecked"
           [effectChecked]="effectChecked" (checkedChange)="onCheckboxChange($event)">
         </app-payment-form>
       </div>
@@ -19,7 +19,13 @@
   </div>
   <div class="row mt-4 mb-2">
     <div class="col text-center">
-      <app-button text="Confirm and Send" className="btn btn-success" (clicked)="onConfirm()"></app-button>
+      <div *ngIf="checkoutError" class="alert alert-danger mb-3">{{ checkoutError }}</div>
+      <app-button
+        [text]="isSubmitting ? 'Gönderiliyor...' : 'Confirm and Send'"
+        className="btn btn-success"
+        [disabled]="isSubmitting"
+        (clicked)="onConfirm()">
+      </app-button>
     </div>
   </div>
 </div>

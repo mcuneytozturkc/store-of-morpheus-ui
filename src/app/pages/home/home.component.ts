@@ -13,15 +13,17 @@ import { CommonModule } from '@angular/common';
 // home.component.ts
 export class HomeComponent {
   currentIndex = 0;
-  howItWorksButton = 'How it Works??';
-  goToLibraryButton = 'Go to the Store';
+
+  howItWorksButton = 'Nasıl Çalışır?';
+  goToLibraryButton = 'Hikayeleri Keşfet';
+  uploadButton = '+ Hikaye Yükle';
 
   homeParts = [
-    { text: 'Welcome <br> to', align: '' },
-    { text: 'Buy an Experience', align: 'left' },
-    { text: 'Share yours', align: 'right' },
-    { text: 'Send it to anyone', align: 'left' },
-    { text: 'Let them have it!!', align: '' }
+    { text: 'Morpheus\'un<br>Dükkânı', align: '' },
+    { text: 'Bir Deneyim Satın Al', align: 'left' },
+    { text: 'Kendininkini Paylaş', align: 'right' },
+    { text: 'Herkese Gönder', align: 'left' },
+    { text: 'Hayallerini Yaşat!', align: '' }
   ];
 
   constructor(private router: Router) { }
@@ -29,7 +31,7 @@ export class HomeComponent {
   ngOnInit(): void {
     setInterval(() => {
       this.currentIndex = (this.currentIndex + 1) % this.homeParts.length;
-    }, 2000);
+    }, 2500);
   }
 
   onHow(): void {
@@ -38,5 +40,25 @@ export class HomeComponent {
 
   onLibrary(): void {
     this.router.navigate(['/library', 'dreams']);
+  }
+
+  onUpload(): void {
+    this.router.navigate(['/upload', 'dream']);
+  }
+
+  onDream(): void {
+    this.router.navigate(['/library', 'dreams']);
+  }
+
+  onNightmare(): void {
+    this.router.navigate(['/library', 'nightmares']);
+  }
+
+  onTale(): void {
+    this.router.navigate(['/library', 'tales']);
+  }
+
+  goTo(index: number): void {
+    this.currentIndex = index;
   }
 }

@@ -1,0 +1,83 @@
+.confirmation-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+  padding: 40px 16px;
+}
+
+.confirmation-card {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  gap: 20px;
+}
+
+.check-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.confirmation-title {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.confirmation-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.order-details {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.detail-value {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.order-id {
+  font-family: monospace;
+  letter-spacing: 0.1em;
+  color: #4fc08d;
+}
+
+.price {
+  color: #4fc08d;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.status-badge {
+  background: rgba(79, 192, 141, 0.2);
+  color: #4fc08d;
+  border: 1px solid rgba(79, 192, 141, 0.4);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}

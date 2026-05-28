@@ -13,20 +13,27 @@ body {
 }
 
 .home-part {
-  top: 15%;
+  top: 12%;
   left: 0;
   font-family: 'Allura', cursive;
   font-size: 6rem;
   font-weight: 600;
-  color: #ffffff8f;
+  color: #fff;
   text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 1s, transform 0.6s;
   min-height: 220px;
+  text-shadow:
+    0 0 20px var(--primary, #a78bfa),
+    0 0 50px color-mix(in srgb, var(--primary, #a78bfa) 60%, transparent),
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 4px 20px rgba(0, 0, 0, 0.7);
+  transition: opacity 1.2s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(10px);
+  will-change: opacity, transform;
 }
 
 .home-part.visible {
@@ -34,6 +41,38 @@ body {
   pointer-events: auto;
   transform: translateY(0);
   z-index: 2;
+  animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  0%   { text-shadow: 0 0 20px var(--primary, #a78bfa), 0 0 50px color-mix(in srgb, var(--primary, #a78bfa) 60%, transparent), 0 2px 8px rgba(0,0,0,0.9); }
+  100% { text-shadow: 0 0 40px var(--primary, #a78bfa), 0 0 80px color-mix(in srgb, var(--primary, #a78bfa) 80%, transparent), 0 2px 8px rgba(0,0,0,0.9); }
+}
+
+/* ── Carousel dots ────────────────────────────────────── */
+.carousel-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dot.active {
+  background: var(--primary, #a78bfa);
+  transform: scale(1.4);
+  box-shadow: 0 0 8px var(--primary, #a78bfa);
 }
 
 .left-align {
@@ -46,8 +85,81 @@ body {
   padding-right: 5vw;
 }
 
+/* ── Değer Önerisi Şeridi ─────────────────────────────── */
+.value-strip {
+  top: 5%;
+  padding: 0 20px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+
+.value-headline {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+  line-height: 1.6;
+  margin: 0 0 14px 0;
+  max-width: 400px;
+}
+
+.value-headline em {
+  font-style: normal;
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+  color: #fff;
+}
+
+.pill-dream   { background: rgba(139, 92, 246, 0.18); border-color: rgba(139,92,246,0.4); }
+.pill-nightmare { background: rgba(239, 68, 68, 0.14); border-color: rgba(239,68,68,0.35); }
+.pill-tale    { background: rgba(245, 158, 11, 0.14); border-color: rgba(245,158,11,0.35); }
+
+/* ── Güven sinyalleri ─────────────────────────────────── */
+.trust-row {
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+  letter-spacing: 0.3px;
+}
+
+/* ── CTA butonları ────────────────────────────────────── */
 .home-buttons {
-  bottom: 13%;
+  bottom: 10%;
   z-index: 3;
   width: 100vw;
   text-align: center;
@@ -66,18 +178,33 @@ body {
 
 @media (max-width: 600px) {
   .home-part {
-    font-size: 2.3rem;
+    font-size: 2.6rem;
+  }
+  .carousel-dots {
+    bottom: 16px;
   }
 
   .button-group {
     flex-direction: column !important;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .home-buttons {
-    bottom: 7%;
+    bottom: 5%;
     padding: 0 10px;
+  }
+
+  .value-strip {
+    top: 4%;
+  }
+
+  .value-headline {
+    font-size: 0.85rem;
+  }
+
+  .trust-row {
+    gap: 12px !important;
   }
 }
 
